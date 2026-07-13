@@ -1,1 +1,4 @@
 venv
+models/*
+speech_eval/results/audio
+speech_eval/__pycache__
