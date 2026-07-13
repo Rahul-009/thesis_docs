@@ -1,0 +1,21 @@
+\begin{table}[H]
+  \centering
+  \caption{Moondream VLM scene-understanding metrics measured on-device on
+    the Raspberry Pi 5 (CPU-only), same 28-item curated VQA set used for
+    the development-workstation measurement (Table~\ref{tab:vlm-metrics},
+    Table~\ref{tab:vlm-cpu-gpu}).}
+  \label{tab:vlm-metrics-pi5}
+  \begin{tabular}{@{}lc@{}}
+    \toprule
+    \textbf{Metric} & \textbf{Measured value (Pi~5)} \\
+    \midrule
+    Mean response latency        & 7.32~s \\
+    Mean latency, cold (new scene) & 21.11~s \\
+    Mean latency, warm (follow-up) & 2.72~s \\
+    Answer accuracy              & 92.9\% (26/28) \\
+    Answer relevance (1--5)      & 4.57 \\
+    Hallucination rate           & 0.0\% (0/7 absent-object probes) \\
+    Timeout rate ($>$8~s)        & 25.0\% (7/28) \\
+    \bottomrule
+  \end{tabular}
+\end{table}

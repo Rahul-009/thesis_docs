@@ -1,0 +1,195 @@
+{
+  "_notes": "Curated ground-truth VQA set for Moondream evaluation (Table 4.2 / tab:vlm-metrics). Images are CC-licensed indoor home photos from Wikimedia Commons (see images/SOURCES.md), standing in for the case-study home environment pending real on-site captures. Each item has type 'open' (graded by keyword match against 'accept_keywords') or 'presence' (yes/no question graded exactly; 'is_hallucination_probe truein items probing an object that is NOT in the image, used to compute hallucination rate).",
+  "items": [
+    {
+      "image": "kitchen.jpg",
+      "scene": "kitchen/dining",
+      "question": "What room is shown in this image?",
+      "type": "open",
+      "accept_keywords": ["kitchen"]
+    },
+    {
+      "image": "kitchen.jpg",
+      "question": "What color are the kitchen cabinets?",
+      "type": "open",
+      "accept_keywords": ["black", "dark"]
+    },
+    {
+      "image": "kitchen.jpg",
+      "question": "Is there a dining table in the image?",
+      "type": "presence",
+      "expected": "yes",
+      "is_hallucination_probe": false
+    },
+    {
+      "image": "kitchen.jpg",
+      "question": "Is there a television in the image?",
+      "type": "presence",
+      "expected": "no",
+      "is_hallucination_probe": true
+    },
+    {
+      "image": "parlor.jpg",
+      "scene": "parlor/dining (archival photo)",
+      "question": "What room is shown in this image?",
+      "type": "open",
+      "accept_keywords": ["dining", "parlor", "sitting", "living"]
+    },
+    {
+      "image": "parlor.jpg",
+      "question": "Is this photo in color or black and white?",
+      "type": "open",
+      "accept_keywords": ["black and white", "monochrome", "sepia", "grayscale", "greyscale"]
+    },
+    {
+      "image": "parlor.jpg",
+      "question": "Is there a table in the image?",
+      "type": "presence",
+      "expected": "yes",
+      "is_hallucination_probe": false
+    },
+    {
+      "image": "parlor.jpg",
+      "question": "Is there a sofa in the image?",
+      "type": "presence",
+      "expected": "no",
+      "is_hallucination_probe": true
+    },
+    {
+      "image": "living_room2.jpg",
+      "scene": "living room",
+      "question": "What room is shown in this image?",
+      "type": "open",
+      "accept_keywords": ["living room", "lounge", "sitting room"]
+    },
+    {
+      "image": "living_room2.jpg",
+      "question": "What color are the sofas?",
+      "type": "open",
+      "accept_keywords": ["gray", "grey"]
+    },
+    {
+      "image": "living_room2.jpg",
+      "question": "Is there a coffee table in the image?",
+      "type": "presence",
+      "expected": "yes",
+      "is_hallucination_probe": false
+    },
+    {
+      "image": "living_room2.jpg",
+      "question": "Is there a bed in the image?",
+      "type": "presence",
+      "expected": "no",
+      "is_hallucination_probe": true
+    },
+    {
+      "image": "bathroom.jpg",
+      "scene": "bathroom",
+      "question": "What room is shown in this image?",
+      "type": "open",
+      "accept_keywords": ["bathroom", "washroom", "restroom"]
+    },
+    {
+      "image": "bathroom.jpg",
+      "question": "Is there a toilet in the image?",
+      "type": "presence",
+      "expected": "yes",
+      "is_hallucination_probe": false
+    },
+    {
+      "image": "bathroom.jpg",
+      "question": "Is there a bathtub in the image?",
+      "type": "presence",
+      "expected": "yes",
+      "is_hallucination_probe": false
+    },
+    {
+      "image": "bathroom.jpg",
+      "question": "Is there a bed in the image?",
+      "type": "presence",
+      "expected": "no",
+      "is_hallucination_probe": true
+    },
+    {
+      "image": "bedroom.jpg",
+      "scene": "bedroom",
+      "question": "What room is shown in this image?",
+      "type": "open",
+      "accept_keywords": ["bedroom", "hotel room", "bed room"]
+    },
+    {
+      "image": "bedroom.jpg",
+      "question": "What color are the bed sheets?",
+      "type": "open",
+      "accept_keywords": ["white"]
+    },
+    {
+      "image": "bedroom.jpg",
+      "question": "Is there a bed in the image?",
+      "type": "presence",
+      "expected": "yes",
+      "is_hallucination_probe": false
+    },
+    {
+      "image": "bedroom.jpg",
+      "question": "Is there a television in the image?",
+      "type": "presence",
+      "expected": "no",
+      "is_hallucination_probe": true
+    },
+    {
+      "image": "hallway.jpg",
+      "scene": "corridor/hallway",
+      "question": "What type of space is shown in this image?",
+      "type": "open",
+      "accept_keywords": ["corridor", "hallway", "passage"]
+    },
+    {
+      "image": "hallway.jpg",
+      "question": "What is lining the walls of the corridor?",
+      "type": "open",
+      "accept_keywords": ["mailbox", "mailboxes", "lockers", "boxes", "cabinets", "drawers"]
+    },
+    {
+      "image": "hallway.jpg",
+      "question": "Is there a person visible in the image?",
+      "type": "presence",
+      "expected": "yes",
+      "is_hallucination_probe": false
+    },
+    {
+      "image": "hallway.jpg",
+      "question": "Is there a bed in the image?",
+      "type": "presence",
+      "expected": "no",
+      "is_hallucination_probe": true
+    },
+    {
+      "image": "dining_room.jpg",
+      "scene": "formal dining room",
+      "question": "What room is shown in this image?",
+      "type": "open",
+      "accept_keywords": ["dining room", "banquet"]
+    },
+    {
+      "image": "dining_room.jpg",
+      "question": "What color is the tablecloth?",
+      "type": "open",
+      "accept_keywords": ["white"]
+    },
+    {
+      "image": "dining_room.jpg",
+      "question": "Are there chairs around the table?",
+      "type": "presence",
+      "expected": "yes",
+      "is_hallucination_probe": false
+    },
+    {
+      "image": "dining_room.jpg",
+      "question": "Is there a bed in the image?",
+      "type": "presence",
+      "expected": "no",
+      "is_hallucination_probe": true
+    }
+  ]
+}

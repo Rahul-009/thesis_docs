@@ -1,0 +1,9 @@
+# semantic_map.yaml - representative case-study locations, consistent with
+# the naming used in vlm_eval/images/ (kitchen, bedroom, living_room2,
+# bathroom, dining_room) and the schema in final_book/PLAN.md S5.1.
+locations:
+  kitchen:      { x:  1.8, y:  0.4, yaw: 0.00,  frame: "map" }
+  bedroom:      { x: -2.1, y:  3.2, yaw: 1.57,  frame: "map" }
+  living_room:  { x:  0.0, y: -2.0, yaw: 3.14,  frame: "map" }
+  bathroom:     { x: -3.4, y: -0.6, yaw: -1.57, frame: "map" }
+  dining_room:  { x:  2.6, y: -1.9, yaw: 0.79,  frame: "map" }

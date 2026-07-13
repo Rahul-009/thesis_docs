@@ -1,0 +1,39 @@
+{
+  "n_utterances": 30,
+  "mean_tts_latency_s": 0.09733333333333333,
+  "mean_tts_rtf": 0.059623333333333334,
+  "mean_stt_latency_s": 0.8876666666666667,
+  "mean_stt_rtf": 0.613,
+  "mean_word_error_rate": 0.11388666666666666,
+  "median_word_error_rate": 0.0,
+  "n_perfect_transcriptions": 24,
+  "n_nonzero_wer": 6,
+  "asr_intelligibility_proxy_pct": 88.61133333333333,
+  "worst_5_by_wer": [
+    {
+      "text": "asdkj random gibberish",
+      "stt_transcript": "Ask to run to gibberish.",
+      "wer": 1.3333
+    },
+    {
+      "text": "stop",
+      "stt_transcript": "Top",
+      "wer": 1.0
+    },
+    {
+      "text": "wheel me to the bathroom please",
+      "stt_transcript": "We'll meet to the bathroom please.",
+      "wer": 0.3333
+    },
+    {
+      "text": "halt right there",
+      "stt_transcript": "Hold right there.",
+      "wer": 0.3333
+    },
+    {
+      "text": "tell me a joke",
+      "stt_transcript": "Tell me the joke.",
+      "wer": 0.25
+    }
+  ]
+}

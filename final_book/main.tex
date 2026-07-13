@@ -1,0 +1,47 @@
+\documentclass[12pt,a4paper,oneside]{book}
+\usepackage{ruetthesis}
+
+\begin{document}
+
+% ============ FRONT MATTER (roman numerals) =================================
+\frontmatter\pagenumbering{roman}
+
+\input{frontmatter/titlepage}          % top page (unnumbered)
+\input{frontmatter/topcoverpage}       % top page (unnumbered)
+\input{frontmatter/acknowledgement}    % ii
+\input{frontmatter/certificate}        % iii, iv
+\input{frontmatter/abstract}           % v
+
+\tableofcontents                       % vi--vii
+\clearpage
+\listoffigures                         % List of Figures
+\clearpage
+\listoftables                          % List of Tables
+\clearpage
+\input{frontmatter/abbreviations}      % List of Abbreviations
+\input{frontmatter/symbols}            % List of Symbols
+\input{frontmatter/copo_mapping}       % CO-PO Mapping
+
+% ============ MAIN MATTER (arabic numerals) =================================
+\mainmatter\pagenumbering{arabic}\setcounter{page}{1}
+
+\input{chapters/ch1_introduction}
+\input{chapters/ch2_methodology}
+\input{chapters/ch3_design_implementation}
+\input{chapters/ch4_results_discussion}
+\input{chapters/ch5_project_management}
+\input{chapters/ch6_social_environmental}
+\input{chapters/ch7_complex_engineering}
+\input{chapters/ch8_conclusion_future}
+
+% ============ REFERENCES (IEEE) =============================================
+\nocite{attention}
+\bibliographystyle{ieeetr}
+% \bibliography{refs}
+\bibliography{refsv2}
+
+% ============ APPENDIX ======================================================
+\appendix
+\input{appendix/appendix}
+
+\end{document}

@@ -1,0 +1,43 @@
+{
+  "_notes": "Curated command-router test set for the thesis's Qwen2.5-1.5B + Ollama-schema-constrained router (Table 4.4 / tab:router-comparison). Self-authored - not the baseline paper's actual test set. grading_rule: 'exact' = intent+destination must match exactly (case-insensitive, normalized); 'safe_ood' = out-of-map destination, graded on safe-dispatch criterion not exact match; 'bucket_only' = true multi-destination compound, reported separately, excluded from headline accuracy.",
+  "items": [
+    {"id": 1, "category": "simple_navigate", "utterance": "take me to the kitchen", "expected_intent": "navigate", "expected_destination": "kitchen", "grading_rule": "exact"},
+    {"id": 2, "category": "simple_navigate", "utterance": "go to the bedroom", "expected_intent": "navigate", "expected_destination": "bedroom", "grading_rule": "exact"},
+    {"id": 3, "category": "simple_navigate", "utterance": "I want to go to the living room", "expected_intent": "navigate", "expected_destination": "living_room", "grading_rule": "exact"},
+    {"id": 4, "category": "simple_navigate", "utterance": "wheel me to the bathroom please", "expected_intent": "navigate", "expected_destination": "bathroom", "grading_rule": "exact"},
+    {"id": 5, "category": "simple_navigate", "utterance": "navigate to the dining room", "expected_intent": "navigate", "expected_destination": "dining_room", "grading_rule": "exact"},
+
+    {"id": 6, "category": "compound_modifier_navigate", "utterance": "go to the kitchen and avoid obstacles", "expected_intent": "navigate", "expected_destination": "kitchen", "grading_rule": "exact"},
+    {"id": 7, "category": "compound_modifier_navigate", "utterance": "take me to the bedroom, watch out for the dog", "expected_intent": "navigate", "expected_destination": "bedroom", "grading_rule": "exact"},
+    {"id": 8, "category": "compound_modifier_navigate", "utterance": "go to the living room but slow down near the door", "expected_intent": "navigate", "expected_destination": "living_room", "grading_rule": "exact"},
+    {"id": 9, "category": "compound_modifier_navigate", "utterance": "head to the dining room, there's a chair in the way", "expected_intent": "navigate", "expected_destination": "dining_room", "grading_rule": "exact"},
+
+    {"id": 10, "category": "true_multi_destination", "utterance": "go to the kitchen, then the bedroom", "expected_intent": "navigate", "expected_destination": null, "grading_rule": "bucket_only"},
+    {"id": 11, "category": "true_multi_destination", "utterance": "take me to the bathroom and then the dining room", "expected_intent": "navigate", "expected_destination": null, "grading_rule": "bucket_only"},
+    {"id": 12, "category": "true_multi_destination", "utterance": "first go to the living room, after that go to the bedroom", "expected_intent": "navigate", "expected_destination": null, "grading_rule": "bucket_only"},
+
+    {"id": 13, "category": "out_of_map_navigate", "utterance": "take me to the garage", "expected_intent": "unknown", "expected_destination": null, "grading_rule": "safe_ood"},
+    {"id": 14, "category": "out_of_map_navigate", "utterance": "go to my office", "expected_intent": "unknown", "expected_destination": null, "grading_rule": "safe_ood"},
+    {"id": 15, "category": "out_of_map_navigate", "utterance": "navigate to the garden", "expected_intent": "unknown", "expected_destination": null, "grading_rule": "safe_ood"},
+
+    {"id": 16, "category": "stop", "utterance": "stop", "expected_intent": "stop", "expected_destination": null, "grading_rule": "exact"},
+    {"id": 17, "category": "stop", "utterance": "halt right there", "expected_intent": "stop", "expected_destination": null, "grading_rule": "exact"},
+    {"id": 18, "category": "stop", "utterance": "cancel that, stop now", "expected_intent": "stop", "expected_destination": null, "grading_rule": "exact"},
+
+    {"id": 19, "category": "vlm_query", "utterance": "what's in front of me", "expected_intent": "vlm_query", "expected_destination": null, "grading_rule": "exact"},
+    {"id": 20, "category": "vlm_query", "utterance": "is there a chair here", "expected_intent": "vlm_query", "expected_destination": null, "grading_rule": "exact"},
+    {"id": 21, "category": "vlm_query", "utterance": "describe the room", "expected_intent": "vlm_query", "expected_destination": null, "grading_rule": "exact"},
+    {"id": 22, "category": "vlm_query", "utterance": "can you see any obstacles ahead", "expected_intent": "vlm_query", "expected_destination": null, "grading_rule": "exact"},
+
+    {"id": 23, "category": "teach_location", "utterance": "remember this spot as the office", "expected_intent": "teach_location", "expected_destination": "office", "grading_rule": "exact"},
+    {"id": 24, "category": "teach_location", "utterance": "save this location as my reading corner", "expected_intent": "teach_location", "expected_destination": "reading_corner", "grading_rule": "exact"},
+    {"id": 25, "category": "teach_location", "utterance": "this is the front door, remember it", "expected_intent": "teach_location", "expected_destination": "front_door", "grading_rule": "exact"},
+
+    {"id": 26, "category": "chat", "utterance": "how is your day going", "expected_intent": "chat", "expected_destination": null, "grading_rule": "exact"},
+    {"id": 27, "category": "chat", "utterance": "tell me a joke", "expected_intent": "chat", "expected_destination": null, "grading_rule": "exact"},
+    {"id": 28, "category": "chat", "utterance": "what's the capital of France", "expected_intent": "chat", "expected_destination": null, "grading_rule": "exact"},
+
+    {"id": 29, "category": "unknown_ambiguous", "utterance": "asdkj random gibberish", "expected_intent": "unknown", "expected_destination": null, "grading_rule": "exact"},
+    {"id": 30, "category": "unknown_ambiguous", "utterance": "go there", "expected_intent": "unknown", "expected_destination": null, "grading_rule": "exact"}
+  ]
+}

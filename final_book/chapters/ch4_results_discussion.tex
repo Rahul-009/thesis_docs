@@ -1,0 +1,516 @@
+% ############################################################################
+% CHAPTER 4  RESULTS AND DISCUSSION
+% ############################################################################
+\chapter{Results and Discussion}
+\label{ch:results}
+
+\section{Overview}
+\label{sec:overview-results}
+
+This chapter reports results along two tracks, consistent with the two-phase
+methodology of Chapter~2. \textbf{Track~1  navigation and command
+routing}  reproduces the empirical evaluation of the published baseline
+system \cite{debnath2025iccit}: mapping and path-planning behaviour in
+simulation, odometry/velocity-tracking performance, and the accuracy/latency
+of the LLM-based command router, all measured on the built hardware
+prototype; a preliminary measurement of the voice I/O components that feed
+that router  speech-to-text and text-to-speech, \S\ref{sec:speech-io-metrics}
+ is reported alongside it, since neither had any prior measurement at all.
+\textbf{Track~2  VLM scene understanding}  is the thesis's
+novel extension. A preliminary quantitative measurement has now been run
+locally against the served Moondream model (\S\ref{sec:model2-vlm}), but it
+is not yet the full, structured evaluation described in Chapter~2: it uses a
+small curated VQA set built from representative indoor scene photographs
+rather than images captured in the case-study home, and correctness/
+hallucination grading is automated (keyword/graded matching against curated
+ground truth) with relevance scored by the author rather than by an
+independent panel of users. The metrics reported for it in
+\S\ref{sec:methodology-outcome} are therefore labelled
+\textbf{preliminary  measured, not a validated user study}, presented within
+a standard scene-understanding evaluation framework so that the eventual
+full study can report results in the same format.
+
+Read against the five objectives stated in Chapter~1
+(\S\ref{sec:objective}), the results in this chapter close out Objectives~1
+and~3 with measured evidence (navigation validated in simulation and
+hardware, Table~\ref{tab:llm-metrics} for command-routing accuracy and
+latency), Objective~2 is demonstrated architecturally rather than by a
+single metric (the safety/AI process separation described in
+Chapter~3, \S\ref{sec:model-implementation}, which nothing in this
+chapter's evaluation methodology could accidentally violate, since Track~1
+and Track~2 are measured independently), and Objective~4 is satisfied by
+implementation and integration with a preliminary accuracy measurement now
+available toward Objective~5 on the VLM side  which is precisely why
+\S\ref{sec:model2-vlm} labels its metrics preliminary rather than
+reporting them as a completed, case-study-grounded evaluation.
+
+\section{Outcome of Methodology}
+\label{sec:methodology-outcome}
+
+\subsection{Model 1}
+\label{sec:model1-nav}
+
+\textbf{Mapping and path planning.} \texttt{slam\_toolbox} produced a
+consistent 2D occupancy grid of the case-study environment
+(Fig.~\ref{fig:case-study-map}), on which the SMAC2D planner computed global
+paths and Pure Pursuit tracked them smoothly. Fig.~\ref{fig:path-planning}
+shows the robot's initial position and planned path, its deviation to avoid
+an introduced obstacle, and its final position after successfully reaching
+the goal, confirming effective real-time re-planning under both static and
+dynamic obstacles.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.32\linewidth]{assets/path_plan/path_1ini.png}\hfill
+  \includegraphics[width=0.32\linewidth]{assets/path_plan/path_2obs.png}\hfill
+  \includegraphics[width=0.32\linewidth]{assets/path_plan/path_3fin.png}
+  \caption{RViz visualisation of autonomous navigation: initial position and
+    planned path (left), dynamic obstacle avoidance (centre), and final
+    position after successful navigation (right).}
+  \label{fig:path-planning}
+\end{figure}
+
+\textbf{Odometry and velocity tracking.} Fig.~\ref{fig:velocity-profile}
+plots the wheelchair's velocity profile during navigation, comparing noisy
+raw sensor measurements against the extended-Kalman-filter-smoothed output
+(Eq.~\ref{eq:ekf}) across different navigation stages; the fused estimate
+tracks the underlying motion while suppressing sensor noise. Raw IMU
+measurements collected during straight-line motion and in-place rotation
+(Fig.~\ref{fig:imu-raw}) confirm that the accelerometer and gyroscope signals
+behave as expected for each motion type, supporting the reliability of the
+sensor-fusion odometry described in \S\ref{sec:mathematical-formulation}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.48\linewidth]{assets/graphs/graph1.png}\hfill
+  \includegraphics[width=0.48\linewidth]{assets/graphs/graph2.png}
+  \caption{Wheelchair velocity profile during autonomous navigation: noisy
+    sensor measurements (green) versus the corresponding smoothed velocity
+    output (red/orange) across different navigation stages.}
+  \label{fig:velocity-profile}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.48\linewidth]{assets/graphs/accelometer_move_straight.jpeg}\hfill
+  \includegraphics[width=0.48\linewidth]{assets/graphs/accelerometer_while_rotating.jpeg}\\[4pt]
+  \includegraphics[width=0.48\linewidth]{assets/graphs/angular_vel_move_straight.jpeg}\hfill
+  \includegraphics[width=0.48\linewidth]{assets/graphs/angular_vel_while_rotating.jpeg}
+  \caption{Raw IMU measurements used for odometry fusion: accelerometer
+    output while moving straight (top left) and while rotating (top right);
+    angular velocity while moving straight (bottom left) and while rotating
+    (bottom right).}
+  \label{fig:imu-raw}
+\end{figure}
+
+\textbf{Command router (LLM).} Table~\ref{tab:llm-metrics} reproduces the
+published evaluation of the fine-tuned instruction-based command router
+across text and voice input, using curated assistive-mobility command sets
+covering both simple (``take me to the kitchen'') and compound (``go to the
+kitchen and avoid obstacles'') instructions \cite{debnath2025iccit}.
+
+\begin{table}[H]
+  \centering
+  \caption{Performance metrics of the baseline LLM command router (reproduced from \cite{debnath2025iccit}).}
+  \label{tab:llm-metrics}
+  \begin{tabular}{@{}lccc@{}}
+    \toprule
+    \textbf{Metric} & \textbf{Text Input} & \textbf{Voice Input} & \textbf{Average} \\
+    \midrule
+    Response Accuracy & 93\% & 90\% & 91.5\% \\
+    Response Time     & 0.45~s & 0.7~s & 0.575~s \\
+    User Satisfaction & 4.8/5 & 4.6/5 & 4.7/5 \\
+    Error Rate        & 4\% & 5\% & 4.5\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Most command-routing errors (5\%) occurred on multi-step, compound
+instructions and were safely contained by the fallback ``ask for
+clarification'' rule rather than producing an unsafe navigation goal.
+
+\subsection{Model 2}
+\label{sec:model2-vlm}
+
+\textbf{VLM scene understanding (preliminary  measured).} A preliminary
+quantitative measurement has been run against the Moondream model
+(\texttt{moondream:latest}) served locally through Ollama, using the
+open-source evaluation script described below. Standard metrics for
+on-device visual-question-answering systems are used
+\cite{hallucination,mobilevlm2023,llava2023}:
+
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Response latency}  wall-clock time from query dispatch to
+    answer.
+  \item \textbf{Answer accuracy}  graded correctness (keyword/exact-match
+    against curated ground truth) over open questions and yes/no
+    object-presence questions.
+  \item \textbf{Answer relevance}  1--5 Likert rating of how well the
+    answer addresses the question asked, scored by the author against a
+    written rubric (Appendix, \S C).
+  \item \textbf{Hallucination rate}  fraction of ``absent-object probe''
+    questions (yes/no questions about an object known \emph{not} to be in
+    the image) that the model incorrectly answers ``yes'' to.
+  \item \textbf{Timeout rate}  fraction of queries exceeding the
+    $\sim$8~s inference timeout defined in \S\ref{sec:model-implementation}.
+\end{itemize}
+
+\textbf{Evaluation set.} Because photographs of the actual case-study home
+were not yet available at evaluation time, the test set uses 7 CC-licensed
+indoor scene photographs (kitchen, two living rooms, bathroom, bedroom,
+corridor, formal dining room) sourced from Wikimedia Commons as a
+representative stand-in, each paired with 3--4 hand-written ground-truth
+question/answer items (28 items total: 21 open questions, 7 yes/no
+absent-object hallucination probes). This is smaller and less
+representative than the structured, case-study-grounded, multi-user
+evaluation called for in \S\ref{sec:future-near-term}, so the results below
+are reported as a preliminary engineering measurement, not a validated
+usability finding.
+
+\begin{table}[H]
+  \centering
+  \caption{\textbf{Preliminary  measured} Moondream VLM scene-understanding
+    metrics, on a 28-item curated VQA set (7 representative indoor scene
+    images) served locally via Ollama on the development workstation (not
+    yet the Pi~5 deployment target); not a validated case-study result.}
+  \label{tab:vlm-metrics}
+  \begin{tabular}{@{}lc@{}}
+    \toprule
+    \textbf{Metric} & \textbf{Measured value} \\
+    \midrule
+    Mean response latency        & 2.95~s (dev-workstation, GPU-offloaded, single query) \\
+    Answer accuracy               & 92.9\% (26/28) \\
+    Answer relevance (1--5)       & 4.61 \\
+    Hallucination rate            & 0.0\% (0/7 absent-object probes) \\
+    Timeout rate ($>$8~s)         & 0.0\% (0/28) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+These numbers are real measurements, not the illustrative placeholders used
+in earlier drafts of this thesis, but they still fall short of the
+structured evaluation Objective~5 calls for in three specific ways: (i) the
+images are representative stand-ins, not the case-study home itself; (ii)
+the run used a single pass over a 28-item set, not repeated trials or a
+statistically powered sample; and (iii) relevance was scored by the author
+against a written rubric rather than by an independent panel of users. The
+zero hallucination and zero timeout rates in particular should be read as
+consistent with good performance on an easy, small probe set, not as a
+general guarantee  a larger and more adversarial probe set is likely to
+surface a non-zero rate on both.
+
+\textbf{CPU vs.\ GPU inference.} Table~\ref{tab:vlm-metrics} reports
+GPU-offloaded latency, but the Pi~5 deployment target has no GPU accessible
+to Ollama, so CPU-only latency is the more representative figure for
+on-device behaviour. The same 28-item set was therefore re-run twice more
+on the development workstation, once with every layer forced onto the GPU
+and once with every layer forced onto the CPU (Ollama's \texttt{num\_gpu}
+request option), to isolate the effect of device placement from other
+run-to-run variance. Table~\ref{tab:vlm-cpu-gpu} reports the result.
+
+\begin{table}[H]
+  \centering
+  \caption{Moondream inference latency: GPU-offloaded vs CPU-only, measured
+    on the development workstation (Intel Core i9-12900H CPU / NVIDIA RTX
+    3060 GPU), same 28-item VQA set, identical answer content on both
+    devices (wording occasionally differs due to floating-point kernel
+    differences between backends).}
+  \label{tab:vlm-cpu-gpu}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    \textbf{Metric} & \textbf{GPU (RTX 3060)} & \textbf{CPU-only} \\
+    \midrule
+    Mean response latency  & 2.95~s & 5.12~s \\
+    Median response latency & 2.70~s & 3.05~s \\
+    Mean latency, cold (new scene)  & 3.99~s & 11.89~s \\
+    Mean latency, warm (follow-up)  & 2.61~s & 2.87~s \\
+    Timeout rate ($>$8~s)   & 0.0\% & 25.0\% \\
+    Answer accuracy          & 92.9\% & 92.9\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Answer accuracy is identical on both devices (the model gives the same two
+wrong answers either way), confirming that device placement affects only
+speed, not correctness, as expected for greedy (temperature-0) decoding of
+the same weights. The mean-latency gap (2.95~s vs.\ 5.12~s, a 1.7$\times$
+GPU speedup) understates the practical difference: splitting each run into
+the \emph{first} question asked about a newly captured frame (``cold''  no
+cached image encoding to reuse) versus \emph{follow-up} questions about a
+frame already seen in the same run (``warm''  Ollama/llama.cpp can reuse
+the cached image-token state), the CPU-only cold-query mean jumps to
+11.89~s against a 2.87~s warm-query mean, and \emph{every} cold CPU query
+exceeded the 8~s timeout threshold (100\% cold-query timeout rate) while no
+warm query did. On the GPU the same cold/warm gap exists but is far
+smaller (3.99~s vs.\ 2.61~s) and never crosses the timeout threshold. The
+practical reading for the Pi~5 target, which is CPU-only: the first
+scene-understanding query after the wheelchair moves to a new location is
+the expensive one, while follow-up questions about the same already-queried
+frame should stay fast; this is consistent with, and adds concrete
+supporting numbers to, the Hailo-8L/accelerator recommendation already
+identified as future work in Chapter~8 (Table~\ref{tab:limitations}),
+since an accelerator that offloads the image-encoding step specifically
+would target exactly the cold-query cost this comparison isolates. The Pi~5's
+Arm CPU is architecturally different from, and generally slower than, the
+laptop-class x86 CPU used here, so these absolute figures are an optimistic
+lower bound for on-device CPU latency, not a prediction of it.
+
+\textbf{On-device Raspberry Pi 5 measurement.} The same 28-item VQA set was
+subsequently run directly on the Pi~5 target hardware (CPU-only, no GPU
+available to Ollama on this platform), using the standalone
+\texttt{vlm\_eval/pi5\_eval\_moondream.py} script described in
+\S\ref{sec:limitations}. Table~\ref{tab:vlm-metrics-pi5} reports the result.
+
+\begin{table}[H]
+  \centering
+  \caption{Moondream VLM scene-understanding metrics measured on-device on
+    the Raspberry Pi 5 (CPU-only), same 28-item curated VQA set used for
+    the development-workstation measurement (Table~\ref{tab:vlm-metrics},
+    Table~\ref{tab:vlm-cpu-gpu}).}
+  \label{tab:vlm-metrics-pi5}
+  \begin{tabular}{@{}lc@{}}
+    \toprule
+    \textbf{Metric} & \textbf{Measured value (Pi~5)} \\
+    \midrule
+    Mean response latency        & 7.32~s \\
+    Mean latency, cold (new scene) & 21.11~s \\
+    Mean latency, warm (follow-up) & 2.72~s \\
+    Answer accuracy              & 92.9\% (26/28) \\
+    Answer relevance (1--5)      & 4.57 \\
+    Hallucination rate           & 0.0\% (0/7 absent-object probes) \\
+    Timeout rate ($>$8~s)        & 25.0\% (7/28) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Answer accuracy (26/28), hallucination rate (0\%), and answer relevance
+(4.57/5, against 4.61/5 on the development workstation) are essentially
+unchanged from the GPU- and CPU-only development-workstation runs
+(Table~\ref{tab:vlm-metrics}, Table~\ref{tab:vlm-cpu-gpu})  reinforcing,
+now across three different hardware configurations (GPU, laptop-class
+CPU, and the actual Pi~5 target), that device placement affects only
+speed, not correctness, for this model. Latency does not transfer directly:
+mean latency on the Pi~5 (7.32~s) is roughly $1.4\times$ the
+development-workstation CPU-only mean (5.12~s), and the cold/warm split
+predicted in the workstation comparison holds exactly  every one of the
+7 timeouts on the Pi~5 is a cold (first-question-per-scene) query, none are
+warm, the same pattern found on the workstation CPU run, now confirmed on
+the real deployment target rather than inferred from a proxy. At
+21.11~s mean, cold-query latency on the Pi~5 is roughly $1.8\times$ the
+workstation CPU's cold-query mean (11.89~s), consistent with the Pi~5's
+weaker Arm CPU; warm-query latency (2.72~s) is comparable to, and even
+marginally faster than, the workstation CPU's warm-query mean (2.87~s),
+suggesting the once-per-scene image-encoding cost, not per-token decoding,
+is where the Pi~5's weaker CPU is actually paid.
+
+The evaluation script, curated Q\&A set,
+raw model transcript, and image provenance are retained under
+\texttt{vlm\_eval/} for reproducibility and reuse once case-study
+photographs are available, and are tracked explicitly in the
+Reproducibility Map (Appendix, \S C) and in the Limitations of Chapter~8.
+
+\subsection{Voice I/O (STT/TTS)}
+\label{sec:speech-io-metrics}
+
+\textbf{Speech pipeline (preliminary  measured).} No dedicated evaluation
+of the speech components named in \S\ref{sec:model-selection}
+whisper.cpp/faster-whisper for speech-to-text and Piper for text-to-speech
+ existed prior to this measurement; unlike Table~\ref{tab:vlm-metrics} and
+Table~\ref{tab:router-comparison}, which replaced explicit placeholders,
+this is a new addition. Because no real human voice recordings were
+available, the same 30-item utterance set used for the command-router
+evaluation (\S\ref{sec:model-performance-comparison}) was synthesized with
+Piper (\texttt{en\_US-lessac-medium}) and immediately transcribed back with
+faster-whisper (\texttt{base}, int8, CPU), scoring the round trip by Word
+Error Rate (WER) against the original text. This measures TTS synthesis
+latency and STT transcription latency directly and genuinely, and measures
+round-trip content preservation as an automated intelligibility proxy for
+TTS output; it does \emph{not} measure STT accuracy on real human speech
+(synthetic audio is cleaner and more consistent than a real microphone
+signal, so these WER figures are an optimistic lower bound, not a
+prediction, on real-world STT error), and it does not produce a Mean
+Opinion Score for TTS naturalness, which requires human listeners and was
+not performed.
+
+\begin{table}[H]
+  \centering
+  \caption{Speech I/O pipeline metrics: Piper TTS (\texttt{en\_US-lessac-medium})
+    synthesising, and faster-whisper (\texttt{base}, int8) transcribing back,
+    the same 30-item curated utterance set used in Table~\ref{tab:router-comparison};
+    measured on the development workstation (CPU). Word error rate is a
+    TTS$\to$STT round trip against the original text, not STT on real human
+    speech.}
+  \label{tab:speech-io-metrics}
+  \begin{tabular}{@{}lc@{}}
+    \toprule
+    \textbf{Metric} & \textbf{Measured value} \\
+    \midrule
+    Mean TTS synthesis latency        & 0.097~s (RTF 0.060) \\
+    Mean STT transcription latency    & 0.888~s (RTF 0.613) \\
+    Mean word error rate (round-trip) & 11.4\% (median 0.0\%) \\
+    Perfect round-trip transcriptions & 24/30 \\
+    ASR-based intelligibility proxy   & 88.6\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+TTS synthesis is fast relative to audio length (RTF~0.06, roughly
+17$\times$ faster than real-time) and STT transcription, while slower, still
+completes well inside real-time (RTF~0.61) on this hardware. Round-trip
+content preservation was perfect on 24 of 30 utterances (median WER~0), but
+the single most safety-relevant failure in the whole evaluation is that the
+one-word command \textbf{``stop''} was synthesized and transcribed back as
+\textbf{``Top''}  a complete miss (WER~1.0). This was re-run with
+deterministic decoding (\texttt{temperature=0}) and reproduced identically
+both times, so it is a repeatable failure mode of this specific
+configuration on this specific short, low-context utterance, not decoding
+noise. Related stop-phrasings fared better (``cancel that, stop now''
+transcribed correctly; ``halt right there''  ``hold right there'', WER
+0.33, but still stop-adjacent), so the failure is specific to the bare
+single word. This is concrete empirical support, not merely a design
+preference, for the ``Stop-path hardening'' item already identified as
+future work in Chapter~8: an always-on keyword spotter that bypasses STT
+and the LLM entirely for the stop command would not depend on this
+specific failure mode at all. The evaluation script, voice model, curated
+utterance set, synthesized audio, and raw transcript are retained under
+\texttt{speech\_eval/} for reproducibility, and are tracked in the
+Reproducibility Map (Appendix, \S C).
+
+\section{Comparison}
+\label{sec:comparison}
+
+\subsection{Model Performance}
+\label{sec:model-performance-comparison}
+
+Table~\ref{tab:router-comparison} compares the general-purpose Ollama-served
+router used in the published baseline against the grammar-constrained
+Qwen2.5-1.5B router adopted for this thesis (\S\ref{sec:model-selection}).
+The grammar-constrained router trades a small amount of generative
+flexibility for structural guarantees: its output is always valid JSON
+matching the intent schema (Listing~\ref{lst:gbnf}), removing an entire class
+of parsing failures that an unconstrained model can produce, and it unifies
+routing and chat in a single served model rather than requiring a
+general-purpose chat model separately.
+
+\begin{table}[H]
+  \centering
+  \caption{Command-router design comparison.}
+  \label{tab:router-comparison}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    \textbf{Property} & \textbf{Baseline (Ollama)} & \textbf{This thesis (Qwen2.5 + GBNF)} \\
+    \midrule
+    Output format         & Free-form, parsed        & Grammar-constrained JSON \\
+    Destination validation & Post-hoc                 & Enforced before dispatch \\
+    Chat + routing         & Single general model      & Single instruction-tuned model \\
+    Measured accuracy      & 91.5\% avg (Table~\ref{tab:llm-metrics}) & 91.7\% preliminary (n=22/24; own eval) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+A preliminary measurement of this thesis's own router has since been run
+(own evaluation script, \texttt{router\_eval/}), using
+Qwen2.5-1.5B-Instruct served through a locally installed Ollama instance
+with schema-constrained structured output in place of a literal
+llama.cpp/GBNF re-run  a close technical analog (Ollama compiles the
+supplied JSON schema into an equivalent constrained grammar internally),
+not a reproduction of the exact baseline protocol, and this substitution is
+stated explicitly rather than left implicit. Against a self-authored
+30-item curated utterance set, JSON output was schema-valid on 100\% of
+calls (30/30), and on the 24 utterances directly comparable in kind to the
+baseline's own test style (simple/compound navigate, stop, scene-query,
+teach-location, chat, and unclear utterances) intent-and-destination
+accuracy was 91.7\% (22/24)  in the same range as the baseline's 91.5\%,
+though not a like-for-like reproduction (\S\ref{sec:threats-validity}). Two
+further categories were tested and deliberately excluded from that headline
+figure rather than blended in: destinations not present in
+\texttt{semantic\_map.yaml} were never self-rejected by the router as
+\texttt{"unknown"} (0/3, contrary to the illustrative walkthrough in
+\S\ref{sec:Justification-study}), but every one of those hallucinated
+destination strings failed to match a real known location, so the separate
+post-hoc validation layer described in \S\ref{sec:model-implementation}
+would still catch and reject all 3/3 before dispatch  a concrete
+demonstration of why that layer is architecturally non-negotiable rather
+than delegated to the model. Separately, true multi-destination compound
+instructions (e.g.\ ``go to the kitchen, then the bedroom'') degraded
+rather than erroring cleanly in all 3/3 cases tested, consistent with the
+unimplemented-compound-commands limitation already identified as future
+work in \S\ref{sec:future-long-term}.
+
+\subsection{State of Art}
+\label{sec:sota-comparison}
+
+Table~\ref{tab:sota} positions this system against representative systems from
+the related-work landscape reviewed in Chapter~1, on the dimensions this
+thesis explicitly targets: on-device vision-language scene understanding,
+strict safety/AI separation, and fully offline operation.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Comparison against representative autonomous-wheelchair and LLM/VLM-driven navigation systems.}
+  \label{tab:sota}
+  \begin{tabular}{@{}lccccc@{}}
+    \toprule
+    \textbf{System} & \textbf{Nav.} & \textbf{Conv. AI} & \textbf{VLM} & \textbf{Safety-separated} & \textbf{Offline} \\
+    \midrule
+    Cui et al.\ \cite{cui2024}          & \checkmark & Partial    & --         & --         & --         \\
+    Bandara et al.\ \cite{bandara2023}  & \checkmark & --         & --         & --         & \checkmark \\
+    VoicePilot \cite{voicepilot}        & --         & \checkmark & --         & --         & --         \\
+    NavigPT \cite{navigpt}              & \checkmark & \checkmark & --         & --         & --         \\
+    Guide-LLM \cite{guidellm}           & \checkmark & \checkmark & Partial    & --         & --         \\
+    Basepaper \cite{debnath2025iccit} & \checkmark & \checkmark & --         & \checkmark & \checkmark \\
+     (this thesis)           & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+No system surveyed in Chapter~1 combines SLAM/Nav2 navigation, grammar-
+constrained conversational control, on-device VLM scene understanding, and an
+explicit safety/AI separation in one offline, edge-deployable architecture,
+which is the research gap this thesis targets (\S\ref{sec:gap}). The
+baseline row's own measured performance (Table~\ref{tab:llm-metrics}) already
+compares favourably on response latency against cloud-dependent conversational
+systems reviewed in Chapter~1, while the VLM extension's contribution to
+usability is, per \S\ref{sec:model2-vlm}, still to be formally quantified.
+
+\section{Threats to Validity}
+\label{sec:threats-validity}
+
+Three factors limit how far the results above should be generalised.
+\textbf{Environment scope.} Both the command-router metrics
+(Table~\ref{tab:llm-metrics}) and the navigation trials
+(Fig.~\ref{fig:path-planning}) were measured in the single case-study home
+environment described in \S\ref{sec:case-study}; command-routing accuracy
+in particular is sensitive to the vocabulary of destination names actually
+present in \texttt{semantic\_map.yaml}; a larger or differently laid-out
+home was not tested, and it is not currently established how routing
+accuracy or path-planning behaviour would change with the number of named
+destinations. \textbf{Baseline-to-thesis reproduction gap.} The
+command-routing accuracy and latency figures in
+Table~\ref{tab:llm-metrics} are reproduced from the published baseline's
+general-purpose Ollama-served router \cite{debnath2025iccit}, not
+re-measured on the grammar-constrained Qwen2.5 router this thesis actually
+implements (Table~\ref{tab:router-comparison}); the two are architecturally
+different enough (unconstrained versus grammar-constrained output) that
+the published numbers should be read as an expected upper bound on error
+rate rather than a direct measurement of the system described in
+Chapter~3. A separate, smaller preliminary measurement of the thesis's own
+router has since been run (Table~\ref{tab:router-comparison},
+\S\ref{sec:model-performance-comparison}), but it uses a different
+(30-item, self-authored) test set and Ollama's schema-constrained decoding
+rather than a literal llama.cpp/GBNF re-run of the baseline's exact
+protocol, so it complements rather than replaces the reproduction-gap
+caveat above. \textbf{Preliminary VLM metrics.} As stated repeatedly in
+\S\ref{sec:model2-vlm}, \S\ref{sec:limitations}, and
+Appendix~\S\,C, the VLM scene-understanding metrics in
+Table~\ref{tab:vlm-metrics} are a real but small-scale, single-pass
+measurement on representative (not case-study) images with author-graded
+relevance. On-device latency, accuracy, and hallucination rate \emph{have}
+since been re-measured directly on the Pi~5 target itself
+(Table~\ref{tab:vlm-metrics-pi5}), closing that specific sub-gap, but the
+image set is still representative rather than case-study photographs and
+the run is still a single pass; no conclusion about the VLM extension's
+real-world accuracy or hallucination rate under actual case-study
+conditions should be drawn from this thesis until the near-term evaluation
+described in \S\ref{sec:future-near-term} is complete.

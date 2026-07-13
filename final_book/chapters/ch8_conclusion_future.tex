@@ -1,0 +1,160 @@
+% ############################################################################
+% CHAPTER 8  CONCLUSION AND FUTURE PLAN
+% ############################################################################
+\chapter{Conclusion and Future Plan}
+\label{ch:conclusion}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+This thesis presented an AI-enhanced autonomous wheelchair
+combining ROS2-based semantic indoor navigation with on-device conversational
+and vision-language AI. The navigation and command-routing core  LIDAR SLAM,
+SMAC2D global planning, Pure Pursuit tracking, sensor-fusion odometry, and an
+LLM-driven command router  was implemented, simulated in Gazebo, built as a
+3D-printed hardware prototype, and empirically validated, achieving 91.5\%
+average command-routing accuracy, 0.575~s average response latency, and
+4.7/5 user satisfaction, with results published as a peer-reviewed conference
+paper \cite{debnath2025iccit}. This thesis extended that validated baseline
+with an on-device vision-language model for scene understanding, a
+grammar-constrained JSON command schema with semantic-map validation, and an
+explicit architectural separation between deterministic safety-critical
+control and best-effort AI inference. The VLM extension has been implemented
+and integrated into the running system, and a preliminary quantitative
+measurement is reported in Chapter~4 (\S\ref{sec:model2-vlm}); its full,
+case-study-grounded, structured user evaluation remains to be completed.
+Taken together, the work
+demonstrates that on-device VLM scene understanding can be added to a
+validated autonomous-wheelchair platform without compromising the safety
+guarantees of its navigation subsystem.
+
+\section{Limitations}
+\label{sec:limitations}
+
+Several limitations, carried over from the published baseline and introduced
+by the VLM extension, should be considered when interpreting this work.
+Table~\ref{tab:limitations} lists each limitation alongside its practical
+impact and the mitigation path already identified, which is elaborated on
+as future work in \S\ref{sec:future-plan}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \caption{Limitations of the current system, their impact, and mitigation path.}
+  \label{tab:limitations}
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{4.2cm}X@{}}
+    \toprule
+    \textbf{Limitation} & \textbf{Impact} & \textbf{Mitigation path} \\
+    \midrule
+    \textbf{Perception.} Single-plane 2D LIDAR \cite{debnath2025iccit}
+      & Obstacle detection confined to one horizontal plane; limits
+        manoeuvrability in tight/cluttered spaces and can miss obstacles
+        outside that plane.
+      & Add RGB-D/additional vision sensors for multi-plane perception
+        (\S\ref{sec:future-plan}). \\
+    \textbf{User population.} Voice/touch/camera-query modalities only
+      & Does not yet fully support users with total paralysis who cannot
+        use any current input channel.
+      & Not yet scoped; noted as an open accessibility gap for future
+        interaction-modality work. \\
+    \textbf{VLM evaluation.} Implemented, preliminary measurement only
+      & Metrics in \S\ref{sec:model2-vlm} are real but small-scale/
+        single-pass, on representative (not case-study) images with
+        author-graded relevance; not a validated user-study finding.
+      & Complete structured user evaluation against a curated
+        ground-truth Q\&A set from the case-study home
+        (\S\ref{sec:future-plan}). \\
+    \textbf{Latency.} CPU-only VLM inference, $\sim$1--4~s/query
+      & Acceptable for event-driven scene queries; precludes continuous
+        per-frame narration without further work.
+      & Hailo-8L or similar accelerator to offload perception and free
+        CPU headroom (\S\ref{sec:future-plan}). \\
+    \textbf{Conversational quality.} Unified 1.5B-parameter chat model
+      & Workable but modest quality versus larger, cloud-hosted
+        assistants; a deliberate offline trade-off.
+      & Optional cloud LLM fallback when connectivity is available,
+        local model retained as offline baseline (\S\ref{sec:future-plan}). \\
+    \textbf{Scaling.} 3D-printed chassis and power-system variability
+      & Manufacturing variability and power-system constraints complicate
+        moving from single-prototype to multi-unit production.
+      & Off-the-shelf modules and bulk procurement at small-batch scale
+        (\S\ref{sec:financial-estimation}). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Future plan}
+\label{sec:future-plan}
+
+Future work falls into two groups: near-term validation of what has already
+been built, and longer-term feature extensions.
+
+\subsection{Near-Term Validation}
+\label{sec:future-near-term}
+
+These items validate and quantify the system already implemented, rather
+than adding new capability, and are therefore the priority immediately
+following this thesis:
+
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Structured VLM evaluation} against real users and a curated
+    ground-truth Q\&A set captured in the actual case-study home, replacing
+    the preliminary representative-image measurement of
+    \S\ref{sec:model2-vlm} with a validated result  the single largest gap
+    between this thesis's stated contribution and its current evidence.
+  \item \textbf{VLM latency benchmarking under realistic operating
+    conditions.} A preliminary on-device Pi~5 latency measurement has been
+    completed on the representative image set (Table~\ref{tab:vlm-metrics-pi5},
+    7.32~s mean, 21.11~s cold / 2.72~s warm), superseding the earlier
+    $\sim$1--4~s/query estimate; what remains is re-running the same
+    measurement under realistic operating conditions (case-study images,
+    concurrent Nav2/router load on the same Pi~5, repeated trials) rather
+    than the isolated single-pass benchmark run so far.
+  \item \textbf{Larger-scale, more diverse user trials} to evaluate safety,
+    usability, and accessibility beyond the initial validation reported in
+    \cite{debnath2025iccit}, particularly across a wider range of motor,
+    speech, and hearing impairment severities (Chapter~6,
+    \S\ref{sec:financial-health}).
+\end{itemize}
+
+\subsection{Longer-Term Extensions}
+\label{sec:future-long-term}
+
+These items extend the system's capability beyond its current v1 scope:
+
+\begin{itemize}[leftmargin=1.6em]
+  \item \textbf{Richer perception.} Integrate RGB-D and additional vision
+    sensors to address the single-plane-LIDAR limitation
+    (Table~\ref{tab:limitations}) and improve obstacle handling.
+  \item \textbf{Conversational quality.} Advance the assistant toward more
+    natural, context-aware, personalised dialogue, optionally via a cloud
+    LLM fallback when connectivity is available while retaining the local
+    model as the offline baseline (Table~\ref{tab:limitations}).
+  \item \textbf{Compound commands.} Support multi-turn/compound voice
+    commands (e.g., ``go to the kitchen, then the bedroom''), which
+    Table~\ref{tab:llm-metrics} identifies as the current router's main
+    error source.
+  \item \textbf{Hardware acceleration.} Explore Hailo-8L or similar
+    accelerators to offload object detection/segmentation and free CPU
+    headroom for LLM/VLM inference.
+  \item \textbf{Ambient narration.} Add low-priority ambient scene
+    narration for users who want continuous description rather than only
+    query-driven responses.
+  \item \textbf{Map scope.} Extend the semantic map to multi-room and
+    multi-floor layouts and, eventually, outdoor navigation.
+  \item \textbf{Predictive safety.} Implement predictive collision
+    avoidance and adaptive speed control in crowded environments.
+  \item \textbf{Companion UI features.} Add reminders/calendar and
+    video-calling functionality to the companion touchscreen.
+  \item \textbf{Personalisation.} Add voice-profile personalisation to
+    reduce false wake-word triggers from other people or background audio,
+    and persistent, cross-session long-term memory for the assistant.
+  \item \textbf{Stop-path hardening.} Evaluate a redundant, always-on
+    keyword spotter for the ``stop'' command that bypasses STT and the LLM
+    entirely, as additional hardening beyond the current router-based stop
+    path  motivated by a concrete, reproducible finding rather than
+    caution alone: the preliminary speech evaluation in
+    \S\ref{sec:speech-io-metrics} found the bare word ``stop'' misrecognized
+    as ``Top'' by the STT stage under deterministic decoding, while longer
+    stop-phrasings were transcribed correctly.
+\end{itemize}

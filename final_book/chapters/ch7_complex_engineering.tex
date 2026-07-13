@@ -1,0 +1,148 @@
+% ############################################################################
+% CHAPTER 7  COMPLEX ENGINEERING PROBLEMS AND ACTIVITIES
+% ############################################################################
+\chapter{Complex Engineering Problems and Activities}
+\label{ch:cep}
+
+This chapter maps the system's design and development work onto the
+programme's Complex Engineering Problem (P1--P7) and Complex Engineering
+Activity (A1--A5) attributes, per the outcome-based education (OBE)
+requirements of the B.Sc.\ in Electrical \& Computer Engineering programme.
+
+\section{Adressing Complex Engineering Problems}
+\label{sec:address-problems}
+
+Table~\ref{tab:cep-problems} maps each of the seven Complex Engineering
+Problem (P1--P7) attributes onto a specific, identifiable aspect of this
+project's design and development, drawing on the safety/AI architectural
+separation (Chapters~2--3), the model-selection and validation decisions
+(Chapter~3, \S\ref{sec:model-selection}), and the stakeholder and
+regulatory discussion of Chapter~6. Where a prior published system
+provided a partial precedent, this is noted so the table reflects genuine
+extension of existing practice rather than restating it.
+
+\begin{table}[H]
+  \centering
+  \caption{Range of Complex Engineering Problem solving addressed by this project.}
+  \label{tab:cep-problems}
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{3.1cm}X@{}}
+    \toprule
+    \textbf{Attr.} & \textbf{Characteristic} & \textbf{How this project addresses it} \\
+    \midrule
+    P1 & Range of conflicting requirements &
+      The core design tension of the whole system: safety-critical
+      obstacle avoidance must run deterministically at 10--30~Hz, while
+      conversational AI and scene understanding are inherently
+      multi-second, best-effort operations. Resolving this required an
+      architecture (Chapters~2--3) that structurally separates the two,
+      rather than trading one requirement off against the other. \\
+    P2 & Depth of analysis required &
+      No off-the-shelf reference design combines Nav2-based navigation,
+      grammar-constrained LLM command routing, and on-device VLM scene
+      understanding; the safety/AI separation, semantic-map validation
+      layer, and GBNF-constrained routing scheme (\S\ref{sec:model-implementation})
+      required original analysis and design rather than applying a
+      standard pattern. \\
+    P3 & Depth of knowledge required &
+      Spans control theory and sensor fusion (Kalman filtering, Pure
+      Pursuit, differential-drive kinematics, \S\ref{sec:mathematical-formulation}),
+      robotic middleware (ROS2/Nav2), and modern AI (transformer-based
+      LLMs/VLMs, quantisation, grammar-constrained decoding)  knowledge
+      areas that are individually well established but rarely integrated
+      in one system. \\
+    P4 & Familiarity of issues &
+      On-device VLM deployment for assistive mobility, and grammar-
+      constrained LLM command routing validated against a live semantic
+      map, are both infrequently encountered in the reviewed literature
+      (Chapter~1); most prior wheelchair systems use fixed command sets
+      without either capability. \\
+    P5 & Extent of applicable codes &
+      No established standard or code of practice yet governs AI-assisted
+      autonomous wheelchairs specifically; the project instead applies
+      general safety engineering practice (independent hardware e-stop,
+      validated navigation targets) in the absence of a domain-specific
+      code (\S\ref{sec:safety-legal}). \\
+    P6 & Extent of stakeholder involvement &
+      Stakeholders with materially different needs and constraints:
+      wheelchair users with varying motor/speech/hearing abilities,
+      caregivers, the academic supervisory committee, and (for future
+      deployment) regulatory and healthcare-institution stakeholders
+      (Chapter~6). \\
+    P7 & Consequences &
+      The system directly controls the movement of a person who may have
+      limited ability to intervene manually; failures in obstacle
+      avoidance or in the stop path have significant, safety-critical
+      consequences, which is why the hardware e-stop and safety/AI
+      separation (\S\ref{sec:safety-legal}) are treated as non-negotiable
+      design constraints rather than optional hardening. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Addressing Complex Engineering Activities}
+\label{sec:address-activities}
+
+Complementing the problem-solving attributes above, Table~\ref{tab:cep-activities}
+addresses the five Complex Engineering Activity (A1--A5) attributes, which
+characterise how the project was executed  the resources coordinated,
+the interactions managed, and the degree of innovation and unfamiliarity
+involved  rather than the nature of the underlying problem itself.
+
+\begin{table}[H]
+  \centering
+  \caption{Range of Complex Engineering Activities addressed by this project.}
+  \label{tab:cep-activities}
+  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{3.1cm}X@{}}
+    \toprule
+    \textbf{Attr.} & \textbf{Characteristic} & \textbf{How this project addresses it} \\
+    \midrule
+    A1 & Range of resources &
+      Diverse resources were coordinated across the project: a
+      multi-member student team, a limited hardware budget
+      (Chapter~5), fabrication equipment (3D printing), sensors (LIDAR,
+      IMU), compute hardware (Raspberry Pi, ESP32), and multiple software
+      stacks (ROS2, Nav2, llama.cpp, Gazebo). \\
+    A2 & Level of interaction &
+      Required resolving interactions between subsystems with
+      conflicting operating constraints  e.g., real-time motor control
+      on the ESP32 versus best-effort AI inference on the Pi, and shared
+      TTS audio output arbitrated between navigation announcements and
+      conversational replies (\S\ref{sec:model-implementation}). \\
+    A3 & Innovation &
+      Creative, novel combination of established techniques rather than
+      invention of new algorithms: grammar-constrained JSON decoding
+      applied to safety-relevant command routing, an on-device VLM
+      integrated as a ROS2 lifecycle node with timeout-safe threaded
+      inference, and an explicit safety/AI process-separation pattern
+      (Chapters~2--3). \\
+    A4 & Consequences for society and the environment &
+      Directly affects the independence, safety, and daily quality of
+      life of wheelchair users (Chapter~6, \S\ref{sec:financial-health}),
+      with environmental consequences from embodied hardware (e-waste)
+      and operational energy use that are difficult to fully predict at
+      prototype scale and are discussed as an ongoing consideration
+      (\S\ref{sec:impact-environment}). \\
+    A5 & Familiarity &
+      Falls outside standard, codified engineering practice: there is no
+      established code of practice for combining LLM-based conversational
+      control with safety-critical wheelchair navigation, so design
+      decisions relied on first-principles safety reasoning rather than
+      an existing standard (\S\ref{sec:safety-legal}). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Summary}
+\label{sec:cep-summary}
+
+Read together, Tables~\ref{tab:cep-problems} and~\ref{tab:cep-activities}
+show that the project's complexity is not concentrated in any single
+attribute: the conflicting-requirements tension of P1 is what drove the
+architectural separation of Chapters~2--3, the depth-of-knowledge span of
+P3 and the resource diversity of A1 reflect the project's breadth across
+control theory, robotic middleware, and modern AI, and the consequence
+severity of P7 is what makes the non-negotiable safety posture of
+\S\ref{sec:safety-legal} appropriate rather than excessive. This mapping is
+intended to demonstrate, per the programme's OBE requirements, that the
+project's engineering content meets the expected range and depth for the
+degree  not merely that a working system was produced.

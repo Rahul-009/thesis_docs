@@ -1,0 +1,21 @@
+\begin{table}[H]
+  \centering
+  \caption{Moondream inference latency: GPU-offloaded vs CPU-only, measured
+    on the development workstation (Intel Core i9-12900H CPU / NVIDIA RTX
+    3060 GPU), same 28-item VQA set, identical answer content on both
+    devices (wording occasionally differs due to floating-point kernel
+    differences between backends).}
+  \label{tab:vlm-cpu-gpu}
+  \begin{tabular}{@{}lcc@{}}
+    \toprule
+    \textbf{Metric} & \textbf{GPU (RTX 3060)} & \textbf{CPU-only} \\
+    \midrule
+    Mean response latency  & 2.95~s & 5.12~s \\
+    Median response latency & 2.70~s & 3.05~s \\
+    Mean latency, cold (new scene)  & 3.99~s & 11.89~s \\
+    Mean latency, warm (follow-up)  & 2.61~s & 2.87~s \\
+    Timeout rate ($>$8~s)   & 0.0\% & 25.0\% \\
+    Answer accuracy          & 92.9\% & 92.9\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}

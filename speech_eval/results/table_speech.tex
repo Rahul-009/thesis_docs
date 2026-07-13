@@ -1,0 +1,21 @@
+\begin{table}[H]
+  \centering
+  \caption{Speech I/O pipeline metrics: Piper TTS (\texttt{en\_US-lessac-medium})
+    synthesising, and faster-whisper (\texttt{base}, int8) transcribing back,
+    the same 30-item curated utterance set used in Table~\ref{tab:router-comparison};
+    measured on the development workstation (CPU). Word error rate is a
+    TTS$\to$STT round trip against the original text, not STT on real human
+    speech (see \S\ref{sec:model-performance-comparison}).}
+  \label{tab:speech-io-metrics}
+  \begin{tabular}{@{}lc@{}}
+    \toprule
+    \textbf{Metric} & \textbf{Measured value} \\
+    \midrule
+    Mean TTS synthesis latency        & 0.097~s (RTF 0.060) \\
+    Mean STT transcription latency    & 0.888~s (RTF 0.613) \\
+    Mean word error rate (round-trip) & 11.4\% (median 0.0\%) \\
+    Perfect round-trip transcriptions & 24/30 \\
+    ASR-based intelligibility proxy   & 88.6\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}

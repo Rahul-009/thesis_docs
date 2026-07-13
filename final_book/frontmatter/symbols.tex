@@ -1,0 +1,30 @@
+% ===================== LIST OF SYMBOLS ======================================
+\chapter*{List of Symbols}
+\addcontentsline{toc}{chapter}{List of Symbols}
+\markboth{List of Symbols}{List of Symbols}
+
+\begingroup\setstretch{1.0}
+\begin{longtable}{@{}p{3cm}p{10.5cm}@{}}
+    $\omega_l, \omega_r$ & Left/right wheel angular velocities                             \\
+    $r$                  & Wheel radius                                                    \\
+    $L$                  & Wheel separation (track width)                                  \\
+    $v$                  & Robot linear velocity                                           \\
+    $\omega$             & Robot angular velocity                                          \\
+    $x, y, \theta$       & Robot pose: position ($x,y$) and heading ($\theta$)             \\
+    $\mathbf{x}_k$       & EKF state vector, $[x,y,\theta,v,\omega]^\top$, at step $k$     \\
+    $\mathbf{u}_k$       & Encoder-derived control input at step $k$                       \\
+    $\mathbf{z}_k$       & IMU measurement at step $k$                                     \\
+    $f(\cdot)$           & EKF process (motion) model                                      \\
+    $h(\cdot)$           & EKF measurement model                                           \\
+    $K_k$                & Kalman gain at step $k$                                         \\
+    $l_d$                & Pure Pursuit lookahead distance                                 \\
+    $y_{ld}$              & Lateral offset of the lookahead point (robot frame)             \\
+    $\kappa$              & Commanded path curvature                                        \\
+    $P^{*}$               & Minimum-cost path found by the SMAC2D global planner            \\
+    $C$                   & Costmap searched by the global planner                          \\
+    $d(i,j)$              & Geometric edge cost between adjacent costmap cells $i,j$        \\
+    $C(i,j)$              & Costmap-derived obstacle-proximity penalty at cell $(i,j)$      \\
+    $\lambda$              & Weighting parameter balancing safety margin against path length \\
+\end{longtable}
+\endgroup
+\clearpage

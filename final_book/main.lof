@@ -1,0 +1,17 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Occupancy map of the case-study indoor environment used for both simulated and real-world navigation trials.}}{6}{figure.caption.9}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces End-to-end methodology: from sensing and mapping through command routing, navigation, and scene-understanding, to user-facing response.}}{8}{figure.caption.10}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Small-scale hardware prototype: reference wheelchair form factor (left) and the assembled 3D-printed chassis with LIDAR, compute, and drive layers (centre, right).}}{11}{figure.caption.11}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces ROS2 process/node-graph architecture drawn as a tree: the navigation and AI process groups run as structurally separate processes, and the hardware e-stop sits entirely outside ROS2.}}{12}{figure.caption.12}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Gazebo simulation of the case-study home environment: 3D perspective (left), top-down (bird's-eye) view (centre), and a close-up of the simulated wheelchair (right).}}{13}{figure.caption.13}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces RViz visualisation of autonomous navigation: initial position and planned path (left), dynamic obstacle avoidance (centre), and final position after successful navigation (right).}}{17}{figure.caption.14}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Wheelchair velocity profile during autonomous navigation: noisy sensor measurements (green) versus the corresponding smoothed velocity output (red/orange) across different navigation stages.}}{17}{figure.caption.15}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Raw IMU measurements used for odometry fusion: accelerometer output while moving straight (top left) and while rotating (top right); angular velocity while moving straight (bottom left) and while rotating (bottom right).}}{18}{figure.caption.16}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }

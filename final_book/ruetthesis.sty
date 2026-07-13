@@ -1,0 +1,134 @@
+% ============================================================================
+%  ruetthesis.sty  --  RUET ECE OBE thesis book style
+%  Compile with pdfLaTeX (default) using Times-compatible
+%  newtx fonts. To use genuine "Times New Roman", switch main.tex to XeLaTeX
+%  and replace the font block below with:
+%      \usepackage{fontspec}\setmainfont{Times New Roman}
+% ----------------------------------------------------------------------------
+%  Formatting enforced (per RUET General Instructions):
+%   - A4 page, margins L=1.5in R=0.7in T=1in B=1.5in
+%   - Times New Roman family, body 12pt, line spacing 1.15
+%   - Chapter title 18pt bold, section 14pt bold, subsection 12pt bold
+%   - Roman page numbers in front matter, Arabic from Chapter 1
+%   - Table caption ABOVE + centered; figure caption BELOW
+% ============================================================================
+\ProvidesPackage{ruetthesis}[2026/07/08 RUET ECE thesis style]
+
+% ---- Geometry (A4 + required margins) --------------------------------------
+\RequirePackage[a4paper,left=1.5in,right=0.7in,top=1in,bottom=1.5in]{geometry}
+
+% ---- Fonts: Times (mathptmx = Times text + math; available everywhere) ------
+%  For genuine "Times New Roman", compile with XeLaTeX and replace this block
+%  with: \usepackage{fontspec}\setmainfont{Times New Roman}
+%  For the crisper newtx Times (e.g. on Overleaf), replace with:
+%      \usepackage{newtxtext}\usepackage{newtxmath}
+\RequirePackage{mathptmx}
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+
+% ---- Line spacing 1.15 ------------------------------------------------------
+\RequirePackage{setspace}
+\setstretch{1.15}
+
+% ---- Core packages ----------------------------------------------------------
+\RequirePackage{graphicx}
+% Allow upper-case JPG/JPEG/PNG extensions (the phone photos use .JPG)
+\DeclareGraphicsExtensions{.pdf,.png,.jpg,.jpeg,.JPG,.JPEG,.PNG}
+\DeclareGraphicsRule{.JPG}{jpg}{.JPG}{}
+\DeclareGraphicsRule{.JPEG}{jpg}{.JPEG}{}
+\DeclareGraphicsRule{.PNG}{png}{.PNG}{}
+\RequirePackage{float}
+\RequirePackage{booktabs}      % clean IEEE-style rules
+\RequirePackage{array}
+\RequirePackage{multirow}
+\RequirePackage{tabularx}
+\RequirePackage{longtable}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{xcolor}
+\RequirePackage{enumitem}
+\RequirePackage[hidelinks]{hyperref}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{xspace}
+\RequirePackage{caption}
+\RequirePackage{subcaption}
+\RequirePackage{listings}
+\RequirePackage{tikz}
+
+% ---- Algorithm listings (via listings; no external algorithm package needed) -
+% Presented as captioned, boxed pseudocode floats labelled "Algorithm N".
+\renewcommand{\lstlistingname}{Algorithm}
+\definecolor{algkw}{HTML}{1d4ed8}   % keywords
+\definecolor{algcm}{HTML}{15803d}   % comments
+\definecolor{algnm}{HTML}{94a3b8}   % line numbers
+\definecolor{algbg}{HTML}{f8fafc}   % background
+\definecolor{algrl}{HTML}{cbd5e1}   % frame rule
+\lstdefinestyle{algo}{%
+  basicstyle=\ttfamily\small,
+  keywordstyle=\bfseries\color{algkw},
+  commentstyle=\itshape\color{algcm},
+  numbers=left, numberstyle=\tiny\color{algnm}, numbersep=9pt,
+  backgroundcolor=\color{algbg},
+  frame=single, framesep=6pt, rulecolor=\color{algrl},
+  columns=fullflexible, keepspaces=true, breaklines=true,
+  showstringspaces=false, captionpos=b, aboveskip=10pt, belowskip=6pt,
+  xleftmargin=2.6em, framexleftmargin=2.6em,
+  morekeywords={for,while,if,elif,else,return,and,or,not,do,then,end,to,in,
+    function,repeat,until,break,publish,emit,yield,is}%
+}
+\usetikzlibrary{shapes.geometric,arrows.meta,positioning,fit,backgrounds,calc}
+
+% ---- Heading fonts/sizes (RUET spec) ---------------------------------------
+% Chapter: 18pt bold, centered ("Chapter N" line + title line handled in class)
+\titleformat{\chapter}[display]
+  {\normalfont\centering\bfseries\fontsize{18}{22}\selectfont}
+  {\chaptertitlename\ \thechapter}{8pt}{\fontsize{18}{22}\selectfont}
+\titlespacing*{\chapter}{0pt}{0pt}{24pt}
+% Section 14pt bold, subsection 12pt bold
+\titleformat{\section}{\normalfont\bfseries\fontsize{14}{17}\selectfont}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\bfseries\fontsize{12}{15}\selectfont}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\bfseries\fontsize{12}{15}\selectfont}{\thesubsubsection}{1em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+
+% ---- Captions: figure below, table above, both small + centered ------------
+\captionsetup{font=small,labelfont=bf,justification=centering,labelsep=colon}
+\captionsetup[table]{position=above}
+\captionsetup[figure]{position=below}
+
+% ---- Page numbering / headers ----------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+% ---- Paragraph style: justified, small indent, no widows -------------------
+\setlength{\parindent}{0.3in}
+\setlength{\parskip}{4pt}
+\clubpenalty=10000
+\widowpenalty=10000
+
+% ---- Convenience macros ----------------------------------------------------
+% Thesis metadata --- EDIT THESE (or in main.tex) ---
+\newcommand{\thesistitle}{An AI-Enhanced Autonomous Wheelchair with Vision Language Based Scene Understanding and Semantic Indoor Navigation Using ROS2}
+\newcommand{\thesistitleTC}{An AI-Enhanced Autonomous Wheelchair with Vision Language Based Scene Understanding and Semantic Indoor Navigation Using ROS2}
+\newcommand{\authorname}{Rahul Debnath}
+\newcommand{\authorroll}{2010001}
+\newcommand{\supervisorname}{Fariya Tabassum}
+\newcommand{\supervisordesig}{Assistant Professor}
+\newcommand{\externalname}{[EXTERNAL MEMBER NAME]}
+\newcommand{\externaldesig}{[Designation]}
+\newcommand{\submissionmonth}{July, 2026}
+
+% A boxed placeholder note for figures the student must insert / produce.
+% Accepts one mandatory arg (title) and an optional trailing brace group
+% (description): \figplaceholder{Title}  or  \figplaceholder{Title}{Description}
+\makeatletter
+\newcommand{\figplaceholder}[1]{\def\fp@title{#1}\@ifnextchar\bgroup{\fp@withdesc}{\fp@nodesc}}
+\newcommand{\fp@nodesc}{%
+  \begin{center}\fbox{\parbox{0.85\linewidth}{\small\textbf{[FIGURE PLACEHOLDER: \fp@title]}}}\end{center}}
+\newcommand{\fp@withdesc}[1]{%
+  \begin{center}\fbox{\parbox{0.85\linewidth}{\small\textbf{[FIGURE PLACEHOLDER: \fp@title]}\\ #1}}\end{center}}
+\makeatother
+\endinput

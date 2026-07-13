@@ -1,0 +1,105 @@
+{
+  "gpu": {
+    "n": 28,
+    "n_ok": 28,
+    "mean_latency_s": 2.9534285714285713,
+    "median_latency_s": 2.699,
+    "min_latency_s": 2.361,
+    "max_latency_s": 6.64,
+    "timeout_rate_pct": 0.0,
+    "accuracy_pct": 92.85714285714286
+  },
+  "cpu": {
+    "n": 28,
+    "n_ok": 28,
+    "mean_latency_s": 5.123678571428571,
+    "median_latency_s": 3.046,
+    "min_latency_s": 2.524,
+    "max_latency_s": 13.832,
+    "timeout_rate_pct": 25.0,
+    "accuracy_pct": 92.85714285714286
+  },
+  "speedup_gpu_over_cpu": 1.7348239334429718,
+  "answer_mismatches": [
+    [
+      "kitchen.jpg",
+      "Is there a television in the image?"
+    ],
+    [
+      "parlor.jpg",
+      "Is this photo in color or black and white?"
+    ],
+    [
+      "parlor.jpg",
+      "Is there a table in the image?"
+    ],
+    [
+      "living_room2.jpg",
+      "What room is shown in this image?"
+    ],
+    [
+      "living_room2.jpg",
+      "Is there a bed in the image?"
+    ],
+    [
+      "bedroom.jpg",
+      "Is there a television in the image?"
+    ],
+    [
+      "hallway.jpg",
+      "What type of space is shown in this image?"
+    ],
+    [
+      "hallway.jpg",
+      "What is lining the walls of the corridor?"
+    ],
+    [
+      "hallway.jpg",
+      "Is there a bed in the image?"
+    ],
+    [
+      "dining_room.jpg",
+      "What room is shown in this image?"
+    ]
+  ],
+  "gpu_cold": {
+    "n": 7,
+    "n_ok": 7,
+    "mean_latency_s": 3.993,
+    "median_latency_s": 3.267,
+    "min_latency_s": 3.072,
+    "max_latency_s": 6.64,
+    "timeout_rate_pct": 0.0,
+    "accuracy_pct": 100.0
+  },
+  "gpu_warm": {
+    "n": 21,
+    "n_ok": 21,
+    "mean_latency_s": 2.606904761904762,
+    "median_latency_s": 2.637,
+    "min_latency_s": 2.361,
+    "max_latency_s": 2.831,
+    "timeout_rate_pct": 0.0,
+    "accuracy_pct": 90.47619047619048
+  },
+  "cpu_cold": {
+    "n": 7,
+    "n_ok": 7,
+    "mean_latency_s": 11.885285714285715,
+    "median_latency_s": 10.871,
+    "min_latency_s": 10.318,
+    "max_latency_s": 13.832,
+    "timeout_rate_pct": 100.0,
+    "accuracy_pct": 100.0
+  },
+  "cpu_warm": {
+    "n": 21,
+    "n_ok": 21,
+    "mean_latency_s": 2.869809523809524,
+    "median_latency_s": 2.774,
+    "min_latency_s": 2.524,
+    "max_latency_s": 3.467,
+    "timeout_rate_pct": 0.0,
+    "accuracy_pct": 90.47619047619048
+  }
+}

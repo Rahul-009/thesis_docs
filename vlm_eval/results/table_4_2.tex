@@ -1,0 +1,18 @@
+\begin{table}[H]
+  \centering
+  \caption{Moondream VLM scene-understanding metrics, measured on a
+    28-item curated VQA set (7 indoor
+    scene images, 28 question/answer pairs) served locally via Ollama.}
+  \label{tab:vlm-metrics}
+  \begin{tabular}{@{}lc@{}}
+    \toprule
+    \textbf{Metric} & \textbf{Measured value} \\
+    \midrule
+    Mean response latency        & 2.95~s (CPU-only, single query) \\
+    Answer accuracy              & 92.9\% (26/28) \\
+    Answer relevance (1--5)      & 4.61 \\
+    Hallucination rate           & 0.0\% (0/7 absent-object probes) \\
+    Timeout rate ($>$8~s)        & 0.0\% (0/28) \\
+    \bottomrule
+  \end{tabular}
+\end{table}

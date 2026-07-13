@@ -1,0 +1,151 @@
+% ############################################################################
+% CHAPTER 6  SOCIAL AND ENVIRONMENTAL INFLUENCE
+% ############################################################################
+\chapter{Social and Environmental Influence}
+\label{ch:social}
+
+\section{Societal Impact}
+\label{sec:societal-impact}
+
+\subsection{Financial and Health Influences}
+\label{sec:financial-health}
+
+An autonomous, conversational, scene-aware wheelchair directly targets the
+independence of individuals with severe motor impairments: reducing reliance
+on a caregiver for routine indoor movement (going to the kitchen, returning
+to a bedroom) and for basic environmental awareness (what is on a table, what
+is blocking a doorway) can meaningfully reduce the daily caregiver burden and
+the associated cost of paid assistance. Voice- and touch-based interaction
+also lowers the physical-strength and dexterity threshold for independent
+mobility relative to joystick-only control \cite{bakouri2022}, extending
+usability to a broader range of impairment severities. At the same time, the
+current per-unit cost (Chapter~5, \S\ref{sec:financial-estimation}) places the
+prototype above what many prospective users could afford directly, so the
+health and financial benefit is presently contingent on either institutional
+adoption (hospitals, rehabilitation centres, care facilities) or the
+cost-reduction pathway discussed in \S\ref{sec:financial-estimation}.
+
+To place the full-specification estimate (BDT~112{,}500,
+Table~\ref{tab:bom}) in context: this is a one-time cost against what is,
+for many families, an ongoing and recurring expense  paid part-time or
+full-time caregiver support for routine indoor mobility and supervision.
+Even a conservative estimate of caregiver time attributable specifically to
+indoor movement and basic environmental tasks (fetching items, checking
+what is on a table or blocking a doorway) suggests the device could
+approach cost-competitiveness with a few years of that recurring cost,
+though this thesis does not attempt a formal cost-effectiveness study; it
+is noted here as a direction for the near-term future work in
+Chapter~8. The comparison also does not capture the harder-to-quantify
+benefit of independence itself, which is the primary motivation stated in
+Chapter~1, \S\ref{sec:motivation}.
+
+\subsection{Safety, Legal and Cultural Issues}
+\label{sec:safety-legal}
+
+\textbf{Safety.} The system's central safety commitment is architectural: a
+hardware emergency-stop that functions independent of ROS2 or AI software
+state, and a strict separation ensuring no AI component can directly issue
+motor commands (Chapters~2--3). This design choice is a direct response to
+the safety expectations appropriate for a device that moves a person
+indoors, and to the risk that an LLM- or VLM-mediated control path could
+introduce unpredictable latency or hallucinated commands
+\cite{hallucination,llmsafety,guardrails} into a safety-critical loop.
+
+\textbf{Legal.} Assistive mobility devices that incorporate autonomous
+decision-making sit in an evolving regulatory space; unlike traditional
+manual wheelchairs, an AI-assisted autonomous wheelchair may eventually
+require certification addressing algorithmic navigation decisions,
+liability in the event of a collision, and data handling. This thesis does
+not resolve those questions but designs defensively against them: navigation
+targets are always validated against a known map before dispatch (reducing
+the chance of an unexplainable navigation decision), and the hardware e-stop
+provides a certifiable, software-independent safety fallback.
+
+\textbf{Privacy and cultural issues.} Because the system continuously
+processes voice and, for the VLM extension, camera data inside a user's home,
+privacy-by-design principles are directly applicable \cite{privacybydesign}:
+all STT, command-routing, VLM, and TTS inference runs on-device
+(\S\ref{sec:model-selection}), so raw voice and image data are not
+transmitted off the wheelchair by default. Networked components (e.g., the
+tablet's websocket connection to ROS2) still warrant standard IoT security
+practice to prevent unauthorised access to a device operating inside a
+user's home \cite{iotsec}. Culturally, a conversational assistant embedded in
+a mobility device should be designed to respect a wide range of user
+comfort levels with AI interaction, offering a touch-only fallback
+(\S\ref{sec:hardware-design}) for users who prefer not to speak to, or be
+recorded by, the device at all.
+
+\subsection{Ethical Considerations}
+\label{sec:ethical-considerations}
+
+Beyond the safety, legal, and privacy issues above, three ethical questions
+are specific to embedding AI decision-making in a device that moves a
+person. \textbf{Consent and awareness.} Because voice and (for the VLM
+extension) camera sensing run continuously inside a private home, the user
+and any household member in range of the microphone/camera should be able
+to tell, at a glance, whether the system is actively listening or
+capturing a frame; the touch-only fallback (\S\ref{sec:hardware-design})
+gives users who do not consent to being recorded a way to interact without
+triggering either sensing path. \textbf{Transparency of automated
+decisions.} A navigation or clarification decision made by the command
+router should be explicable to the user in plain language  e.g., ``I
+don't know a location called that'' rather than a silent failure  so
+that the user retains an accurate mental model of what the system will and
+will not do; this is a direct consequence of the map-grounded validation
+design already adopted for safety reasons (\S\ref{sec:Justification-study})
+but is also, independently, an ethical requirement for a device a person
+cannot always override quickly. \textbf{Autonomy versus assistance.} An
+autonomous wheelchair sits closer to full automation than a manually
+driven one, which raises the general assistive-technology question of how
+much control to cede to the system by default; this thesis's answer is
+architectural  navigation only ever proceeds to a destination the user
+explicitly named or taught, and the hardware e-stop remains the user's
+unconditional, software-independent final authority
+(\S\ref{sec:safety-legal})  rather than a question resolved by AI
+capability alone.
+
+\section{Impact on Environment}
+\label{sec:impact-environment}
+
+The system's environmental footprint has two components. First, embodied
+hardware impact: the battery, LIDAR, motors, and electronics contribute to
+electronic waste at end of life, consistent with the broader e-waste burden
+of connected devices \cite{ewaste}; the 3D-printed chassis
+(\S\ref{sec:hardware-design}) mitigates this somewhat by being repairable
+and reprintable rather than requiring full-unit replacement after damage
+\cite{3dprint}. Second, operational energy impact: because every AI
+component  STT, command routing, VLM, TTS  runs locally on the Pi
+rather than in a cloud data centre, the system avoids the per-query energy
+and networking cost associated with cloud-hosted LLM/VLM inference
+\cite{datacenter,greenai,energynlp}, at the cost of a fixed, modest,
+continuous power draw on the wheelchair's own battery.
+
+As an order-of-magnitude illustration rather than a measured result: a
+Raspberry Pi~5 under sustained CPU-bound inference draws on the order of
+single-digit watts, so a multi-second on-device VLM query costs roughly
+tens of joules of on-board battery energy. A cloud-hosted equivalent query
+avoids that local draw but instead incurs the energy cost of a data-centre
+GPU inference call plus the networking path to reach it
+\cite{datacenter,energynlp}, neither of which scales down for a single
+short query the way local CPU inference does. The comparison is therefore
+less about which is cheaper per query in isolation, and more about where
+the cost is paid: entirely on the wheelchair's own battery budget
+(bounded, predictable, and already accounted for in the power-system
+design, \S\ref{sec:hardware-design}) versus a shared, off-device
+infrastructure whose marginal energy cost per query this thesis does not
+attempt to measure directly.
+
+\section{Sustainability Issues}
+\label{sec:sustainability-issues}
+
+Running the full AI stack offline is also a sustainability choice: it
+removes any dependency on continued cloud-API availability or pricing,
+meaning the wheelchair remains fully functional for its owner regardless of
+future third-party service changes \cite{edgesurvey,tinyml}. The modular,
+3D-printed chassis and clearly separated hardware layers
+(\S\ref{sec:hardware-design}) support component-level repair and replacement
+rather than whole-unit disposal, extending the device's usable life.
+Battery lifecycle management  charge cycling, capacity monitoring, and
+eventual cell replacement rather than full battery-pack disposal  is
+identified as an area for further design work, noted again as a limitation
+in Chapter~8.

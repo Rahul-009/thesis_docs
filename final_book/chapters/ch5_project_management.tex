@@ -1,0 +1,210 @@
+% ############################################################################
+% CHAPTER 5  PROJECT MANAGEMENT AND FINANCE
+% ############################################################################
+\chapter{Project Management and Finance}
+\label{ch:projectmgmt}
+
+\section{Project Planning}
+\label{sec:project-planning}
+
+\subsection{Workplan}
+\label{sec:workplan}
+
+The project was executed in two stages consistent with the methodology of
+Chapter~2: a first stage delivering the validated navigation and
+conversational-control baseline reported in \cite{debnath2025iccit}, and a
+second stage extending that baseline with on-device VLM scene understanding.
+The major tasks were:
+
+\begin{enumerate}[leftmargin=1.6em]
+  \item \textbf{Literature review and requirement analysis}  surveying
+    existing autonomous-wheelchair and LLM/VLM-robotics work
+    (Chapter~1) to identify the research gap and define objectives.
+  \item \textbf{SLAM and navigation stack setup}  ROS2, \texttt{slam\_toolbox},
+    Nav2, SMAC2D planner, and Pure Pursuit tracker configuration and tuning
+    in simulation.
+  \item \textbf{Hardware assembly}  3D-printed chassis fabrication,
+    integration of LIDAR, IMU, wheel encoders, compute (Raspberry Pi),
+    motor controller (ESP32), motors, and battery.
+  \item \textbf{Command-router development}  LLM serving, prompt/grammar
+    design, and \texttt{semantic\_map.yaml}-based destination validation.
+  \item \textbf{VLM integration}  on-device vision-language model
+    deployment, ROS2 lifecycle node implementation, and threaded/timeout-safe
+    inference.
+  \item \textbf{Testing and evaluation}  simulation trials, hardware
+    trials, and command-router evaluation (Chapter~4).
+  \item \textbf{Documentation and thesis writing}  consolidating the above
+    into the conference paper \cite{debnath2025iccit} and this thesis.
+\end{enumerate}
+
+\subsection{Timeline Diagram}
+\label{sec:timeline}
+
+Table~\ref{tab:gantt} summarises the approximate project timeline across
+eight months, spanning both the baseline system (published as
+\cite{debnath2025iccit}) and the thesis's VLM extension.
+
+\begin{table}[H]
+  \centering
+  \caption{Project timeline (months 1--8).}
+  \label{tab:gantt}
+  \begin{tabular}{@{}l*{8}{c}@{}}
+    \toprule
+    \textbf{Task} & \textbf{M1} & \textbf{M2} & \textbf{M3} & \textbf{M4} & \textbf{M5} & \textbf{M6} & \textbf{M7} & \textbf{M8} \\
+    \midrule
+    Literature review        & \checkmark & \checkmark &            &            &            &            &            &            \\
+    SLAM / Nav2 setup        &            & \checkmark & \checkmark &            &            &            &            &            \\
+    Hardware assembly        &            &            & \checkmark & \checkmark &            &            &            &            \\
+    Command-router dev.      &            &            & \checkmark & \checkmark & \checkmark &            &            &            \\
+    Baseline evaluation      &            &            &            & \checkmark & \checkmark &            &            &            \\
+    Paper writing/submission &            &            &            &            & \checkmark & \checkmark &            &            \\
+    VLM integration          &            &            &            &            &            & \checkmark & \checkmark &            \\
+    Thesis writing           &            &            &            &            &            &            & \checkmark & \checkmark \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Risk Management}
+\label{sec:risk-management}
+
+Table~\ref{tab:risk} summarises the principal risks identified during
+planning and the mitigation adopted for each. Risks were reviewed
+informally at the end of each project stage (Table~\ref{tab:gantt}) and
+mitigations adjusted as the two-phase methodology (Chapter~2) progressed
+from baseline to VLM extension.
+
+\begin{table}[H]
+  \centering
+  \caption{Key project risks and mitigations.}
+  \label{tab:risk}
+  \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.4cm}X@{}}
+    \toprule
+    \textbf{Risk} & \textbf{Mitigation} \\
+    \midrule
+    Hardware component lead time (LIDAR, motors) delaying integration
+      & Ordered long-lead items during the SLAM/simulation stage (M1--M3,
+        Table~\ref{tab:gantt}) so hardware arrival overlapped with
+        software work already in progress rather than blocking it. \\
+    Raspberry Pi~5 thermal throttling under sustained VLM/LLM inference
+      & Active cooling specified from the outset
+        (\S\ref{sec:hardware-design}); event-driven (not continuous)
+        inference design keeps average CPU load well below sustained
+        worst-case. \\
+    Phase~1/Phase~2 integration risk  the VLM extension breaking the
+      already-validated navigation baseline
+      & Strict process-level separation between Nav2 and the AI nodes
+        (\S\ref{sec:model-implementation}) means the VLM/router can be
+        developed and even crash without modifying or destabilising the
+        published, already-evaluated navigation code path. \\
+    Command-router misclassification producing an unsafe or unintended
+      navigation goal
+      & Grammar-constrained JSON output plus mandatory
+        \texttt{semantic\_map.yaml} destination validation
+        (\S\ref{sec:model-implementation}); unrecognised destinations
+        fail safe to a clarifying question rather than a guessed goal. \\
+    On-device model quality (router/VLM) insufficient at the chosen
+      parameter count
+      & Model sizes chosen with a documented upgrade path (e.g.\ 0.5B
+        $\rightarrow$ 1.5B router, Chapter~3, \S\ref{sec:model-selection});
+        RAM budget left headroom to accommodate a larger model without a
+        hardware change. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Project Estimation}
+\label{sec:project-estimation}
+
+\subsection{Overall Estimation}
+\label{sec:overall-estimation}
+
+The project required roughly eight months of part-time work by the author, spanning literature review, iterative simulation-first
+development, hardware fabrication and bring-up, and formal evaluation. The
+navigation and conversational-control baseline was completed, evaluated, and
+published first \cite{debnath2025iccit}; the VLM extension was then
+implemented as an incremental addition to the same hardware and software
+platform, reusing the existing chassis, compute, and ROS2 node graph rather
+than requiring a new build.
+
+Effort was front-loaded toward the navigation and command-routing baseline
+(Table~\ref{tab:gantt}, months 1--5), reflecting its role as the
+safety-critical foundation that the VLM extension would later build on
+without being permitted to compromise it (\S\ref{sec:design-overview}).
+Simulation-first development in Gazebo (\S\ref{sec:simulation-design})
+was used throughout both stages specifically to de-risk hardware time:
+navigation, planning, and command-routing behaviour were iterated on
+safely and repeatably before being committed to the physical prototype,
+so that hardware bring-up time (Table~\ref{tab:gantt}, months~3--4) was
+spent on integration and calibration rather than on debugging logic that
+could have been caught in simulation. The VLM extension's shorter
+timeline (months~6--7) was possible precisely because it reused this
+already-validated platform rather than starting a new build cycle, which
+is also why its overall equipment cost (\S\ref{sec:equipment-estimation})
+reflects only the incremental camera and compute upgrade rather than a
+full second prototype.
+
+\subsection{Equipment Estimation}
+\label{sec:equipment-estimation}
+
+Table~\ref{tab:bom} gives an itemised bill of materials for the complete,
+fully-specified system  including the 2D LIDAR, companion tablet, and a
+full-capacity battery pack. The published baseline reports a total prototype
+component cost on the order of BDT 110{,}000 for this full specification,
+driven primarily by power, sensing, and drive components (battery, motors,
+LiDAR, and tablet) \cite{debnath2025iccit}; the breakdown below is an
+extrapolated itemisation consistent with that reported total, since the
+original publication gives only the aggregate figure. The physical prototype
+built and evaluated for this thesis is a partial, lower-cost realisation of
+this specification, as detailed in \S\ref{sec:financial-estimation}.
+
+\begin{table}[H]
+  \centering
+  \caption{Itemised equipment estimation (extrapolated from the reported
+    aggregate cost in \cite{debnath2025iccit}).}
+  \label{tab:bom}
+  \begin{tabular}{@{}lc@{}}
+    \toprule
+    \textbf{Component} & \textbf{Estimated cost (BDT)} \\
+    \midrule
+    2D LIDAR                              & 35{,}000 \\
+    Tablet (touchscreen interface)         & 20{,}000 \\
+    Li-ion battery pack \& charging dock   & 15{,}000 \\
+    BLDC motors (\texttt{x2}) \& drivers   & 15{,}000 \\
+    Raspberry Pi (compute)                 & 9{,}000 \\
+    ESP32 (motor control) \& electronics   & 4{,}000 \\
+    IMU \& wheel encoders                  & 4{,}000 \\
+    3D-printed chassis \& fabrication      & 5{,}000 \\
+    USB camera (VLM extension)             & 2{,}500 \\
+    Wiring, connectors, misc. hardware     & 3{,}000 \\
+    \midrule
+    \textbf{Total}                         & \textbf{112{,}500} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Financial Estimation}
+\label{sec:financial-estimation}
+
+Table~\ref{tab:bom} estimates a total of roughly BDT 110{,}000--115{,}000 per
+unit for the complete, fully-specified system, priced for research and
+proof-of-concept purposes rather than mass deployment. This figure describes
+the full design, not the physical unit actually built: the prototype
+constructed and evaluated for this thesis omits the 2D LIDAR (BDT 35{,}000)
+and the touchscreen tablet (BDT 20{,}000) line items, and substitutes a
+lower-cost Li-ion battery pack (approximately BDT 3{,}000) for the
+BDT~15{,}000 battery-and-charging-dock item costed in Table~\ref{tab:bom}.
+Removing these components and substituting the lower-cost battery brings the
+actual as-built prototype cost to approximately BDT 45{,}500  roughly 40\%
+of the full-specification estimate  which was sufficient to validate the
+navigation, sensor-fusion, and command-routing subsystems reported in
+Chapter~4 without the expense of the full sensing and interface package.
+
+For a complete, deployment-ready unit matching the full specification in
+Table~\ref{tab:bom}, cost can be further reduced through lower-cost sensor
+alternatives (e.g., a shorter-range or solid-state LIDAR in place of a
+full-range unit), off-the-shelf modules in place of custom-fabricated parts,
+simpler chassis fabrication at scale, and improved power-system design, as
+noted in \cite{debnath2025iccit}. Bulk procurement of LIDAR, motors, and
+batteries is expected to yield the largest per-unit savings if the platform
+were to move from single-prototype to small-batch production, since these
+three components dominate the full-specification bill of materials.

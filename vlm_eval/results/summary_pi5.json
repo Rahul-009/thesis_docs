@@ -1,0 +1,12 @@
+{
+  "n_queries": 28,
+  "n_errors": 0,
+  "mean_latency_s": 7.320857142857143,
+  "median_latency_s": 3.257,
+  "cold_mean_latency_s": 21.112285714285715,
+  "warm_mean_latency_s": 2.7237142857142858,
+  "answer_accuracy_pct": 92.85714285714286,
+  "hallucination_rate_pct": 0.0,
+  "timeout_rate_pct": 25.0,
+  "mean_relevance_1to5": 4.571428571428571
+}

@@ -1,0 +1,220 @@
+% CHAPTER 2  METHODOLOGY
+
+\chapter{Methodology}
+\label{ch:methodology}
+
+\section{Overview}
+\label{sec:overview-methodology}
+
+The methodology adopted for the system follows a two-phase design-science
+approach. Phase~1 establishes and validates the safety-critical navigation and
+conversational-control core of the system: ROS2-based SLAM, a global planner
+and local tracker for indoor path following, sensor-fusion odometry, and a
+language-model-driven command router that maps free-form text and voice input
+onto wheelchair actions. This phase was implemented, simulated in Gazebo, built
+as a small-scale hardware prototype, and empirically evaluated; the resulting
+system and its measured performance were published as a peer-reviewed
+conference paper~\cite{debnath2025iccit} and form the factual baseline for
+Chapters~3 and~4 of this thesis. Phase~2 extends that baseline with the
+contribution central to this thesis's title: an on-device vision-language
+model (VLM) that gives the wheelchair the ability to answer natural-language
+questions about its surroundings, together with a semantic, named-waypoint
+navigation layer and a stricter architectural separation between
+safety-critical control and best-effort AI inference. Phase~2 has been
+implemented in code; its formal evaluation is presented in Chapter~4 using a
+standard evaluation-metrics framework, with results explicitly labelled as
+preliminary where full user testing has not yet been completed.
+
+Across both phases, the same overall research method is used: identify a
+requirement from the literature or from direct observation of existing
+assistive-wheelchair limitations, design a component to address it, validate
+that component in simulation before committing to hardware, integrate it into
+the running ROS2 system, and measure its behaviour against explicit metrics
+(accuracy, latency, and user-facing reliability) rather than relying on
+qualitative impressions alone.
+
+\section{Case Study}
+\label{sec:case-study}
+
+The target scenario for both the published system and its VLM extension is
+indoor, single-floor, semantic navigation inside a residential setting. A
+representative home environment was used consistently across every stage of
+development: first as a Gazebo simulation world (Fig.~\ref{fig:case-study-map})
+containing furniture, doorways, and both static and dynamic obstacles, and
+later as the basis for a real occupancy map produced by \texttt{slam\_toolbox}
+on the physical prototype. The environment defines a small set of
+semantically meaningful destinations relevant to a home-bound wheelchair
+user  \emph{kitchen}, \emph{bedroom}, and \emph{living room}  each stored
+as a named waypoint (pose in the map frame) rather than as raw coordinates the
+user would have to know or specify manually. This case was chosen because it
+is representative of the primary intended deployment (private, single-user,
+indoor residences), it is small enough to be mapped and iterated on quickly
+during development, and it exercises every subsystem under test: SLAM mapping
+accuracy, global and local path planning around furniture-scale obstacles,
+voice- and text-driven command routing to named locations, and VLM scene
+queries about everyday household objects.
+
+The case study is deliberately bounded rather than exhaustive: a
+single-floor home with a handful of named destinations was chosen so every
+subsystem could be iterated on and re-tested quickly during development,
+at the cost of not yet exercising larger multi-room layouts, multi-floor
+transitions, or outdoor conditions, all of which are identified as
+extensions of the semantic-map layer in Chapter~8
+(\S\ref{sec:future-long-term}) rather than validated here. Within this
+bounded scope, the environment was still chosen to be representative of
+the primary intended deployment  a private, single-user, indoor
+residence  rather than a laboratory-only test course, so that the
+navigation, command-routing, and VLM results reported in Chapter~4 reflect
+conditions close to real end-user use, including household clutter,
+furniture-scale static obstacles, and the everyday-object vocabulary a VLM
+scene query would realistically need to answer.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.7\linewidth]{assets/sims/map.png}
+  \caption{Occupancy map of the case-study indoor environment used for both
+    simulated and real-world navigation trials.}
+  \label{fig:case-study-map}
+\end{figure}
+
+\section{Detailed Methodology}
+\label{sec:detail-methodology}
+
+Fig.~\ref{fig:methodology-flow} summarises the end-to-end methodology, from
+raw sensing to spoken or on-screen system response. The pipeline proceeds as
+follows.
+
+\begin{enumerate}
+  \item \textbf{Mapping.} A 2D occupancy grid of the target environment is
+    built once, offline, using LIDAR and \texttt{slam\_toolbox}
+    \cite{rtabmap,rosmaintainers2023}, producing the map used for all
+    subsequent localisation and planning.
+  \item \textbf{Semantic waypoint definition.} Named locations
+    (\emph{kitchen}, \emph{bedroom}, \emph{living room}, \ldots) are recorded
+    as poses in the map frame in a \texttt{semantic\_map.yaml} file, either
+    authored manually after mapping or taught by voice at runtime by
+    capturing the current AMCL pose estimate.
+  \item \textbf{Sensor-fusion odometry.} Wheel-encoder and IMU data are fused
+    (extended Kalman filter) to reduce drift and provide the continuous pose
+    estimate $(x, y, \theta)$ required for reliable localisation and obstacle
+    avoidance \cite{cui2024,cheein2010}.
+  \item \textbf{Command acquisition.} User intent enters the system either as
+    speech, converted to text via an on-device speech-to-text engine
+    \cite{whisper,fasterwhisper}, or as text/touch input from a companion
+    interface.
+  \item \textbf{Command routing.} A small, locally hosted instruction-tuned
+    language model classifies each utterance into an intent
+    (\texttt{navigate}, \texttt{stop}, \texttt{vlm\_query},
+    \texttt{teach\_location}, \texttt{chat}, or \texttt{unknown}) and emits a
+    grammar-constrained JSON object \cite{gbnf2023,rfc8259} naming the
+    destination or query. The destination is validated against
+    \texttt{semantic\_map.yaml} before any motion command is issued.
+  \item \textbf{Navigation dispatch.} Validated \texttt{navigate} intents are
+    sent to Nav2 as \texttt{NavigateToPose} action goals; the global planner
+    computes a path and the local controller tracks it while avoiding static
+    and dynamic obstacles in real time \cite{nav2,nav2marathon2020,smac2d,purepursuit}.
+  \item \textbf{Scene understanding.} \texttt{vlm\_query} intents are answered
+    by an on-device vision-language model operating on the most recent camera
+    frame, returning a natural-language description or answer
+    \cite{Moondream,siglip}.
+  \item \textbf{Response delivery.} Results are relayed to the user through
+    text-to-speech \cite{piper,vits} and/or the companion touchscreen, with
+    navigation-status announcements taking priority over conversational
+    replies.
+\end{enumerate}
+
+Throughout this pipeline, the safety-critical navigation loop (steps 1, 3,
+and~6) is kept on a deterministic, low-latency execution path that never
+blocks on AI inference (steps 5, 7); the command-routing and VLM stages are
+best-effort and run as separate processes, so a stall or crash in either
+cannot compromise the wheelchair's ability to stop or continue tracking its
+current path.
+
+As a concrete illustration, consider the spoken utterance ``take me to the
+kitchen.'' Step~4 converts the audio to the text string via on-device
+speech-to-text. Step~5 passes that string to the command router, which
+returns the grammar-constrained JSON object
+\texttt{\{"intent":"navigate","destination":"kitchen","query":null\}}; the
+router validates \texttt{"kitchen"} against the current
+\texttt{semantic\_map.yaml} before returning. Step~6 dispatches the
+validated pose as a \texttt{NavigateToPose} goal to Nav2, which plans and
+tracks the path independently of the router and VLM processes. Step~8
+relays status (``navigating to the kitchen'', later ``arrived'') via
+text-to-speech. If the destination were not present in the semantic map,
+the router would instead return \texttt{"unknown"} and the system would ask
+a clarifying question rather than guess a pose, illustrating the
+validation layer described in \S\ref{sec:Justification-study}.
+
+\section{Evaluation Criteria}
+\label{sec:evaluation-criteria}
+
+Each phase of the methodology is validated against explicit, measurable
+criteria rather than qualitative impression alone, consistent with the
+design-science approach stated in \S\ref{sec:overview-methodology}. For
+Phase~1 (navigation and command routing), success is measured by: mapping
+consistency and path-planning correctness in simulation and on hardware
+(Chapter~4, \S\ref{sec:model1-nav}); command-routing accuracy and response
+latency across text and voice input, benchmarked against the published
+baseline (Table~\ref{tab:llm-metrics}); and odometry accuracy, assessed by
+comparing raw and sensor-fusion-filtered velocity estimates
+(Fig.~\ref{fig:velocity-profile}). For Phase~2 (the VLM extension), the
+same standard is intended  response latency, answer accuracy, answer
+relevance, and hallucination rate against a curated ground-truth set  and,
+as stated in \S\ref{sec:overview-methodology} and reported in
+\S\ref{sec:model2-vlm}, a preliminary measurement against that standard has
+now been run on a small, representative (non-case-study) image set with
+author-graded relevance; full measurement against real users in the actual
+case-study home has not yet been completed, so Chapter~4 reports these
+results as explicitly labelled preliminary values rather than validated
+findings for this phase. In both phases, any destination-validation or intent-routing
+failure is additionally required to fail \emph{safe}  falling back to a
+clarifying question rather than an incorrect action  which is treated as a
+qualitative pass/fail criterion alongside the quantitative metrics above.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\linewidth]{assets/methodology.png}
+  \caption{End-to-end methodology: from sensing and mapping through command
+    routing, navigation, and scene-understanding, to user-facing response.}
+  \label{fig:methodology-flow}
+\end{figure}
+
+\section{Justification of the Study}
+\label{sec:Justification-study}
+
+Three methodological choices distinguish this work from a large share of the
+autonomous-wheelchair literature reviewed in Chapter~1, and each is justified
+by a specific limitation observed in that literature.
+
+\textbf{Strict separation of safety-critical control from AI interaction.}
+Several prior systems route navigation decisions through a single monolithic
+control loop that also performs language understanding
+\cite{cui2024,bandara2023}, which risks the wheelchair's stopping/obstacle
+behaviour inheriting the latency and unpredictability of AI inference. By
+contrast, this work keeps LIDAR-based obstacle avoidance and Nav2 control
+entirely independent of, and higher priority than, any VLM or LLM call, with
+a hardware e-stop that functions even if every AI process hangs or crashes.
+This is directly justified by the safety consequences of an indoor mobility
+device (Chapter~7, P7) and is not a requirement most prior systems needed to
+satisfy as explicitly.
+
+\textbf{Edge-only, offline deployment.} Rather than relying on a cloud API for
+conversational control, the system runs its entire AI stack  STT, command
+router, VLM, and TTS  locally on the onboard Raspberry Pi. This is
+justified by reliability (indoor Wi-Fi
+dead-zones and outages must not disable navigation or the assistant),
+latency (avoiding round-trip network delay on every command), privacy (voice
+and camera data never leave the device), and cost (no recurring API expense),
+at the accepted trade-off of smaller, less capable on-device models
+\cite{edgesurvey,tinyml,ondevicesurvey}.
+
+\textbf{Semantic, named-waypoint navigation with LLM-side validation.}
+Requiring the user to specify raw coordinates, or trusting an LLM's output
+unvalidated, are both poor fits for a safety-critical mobility device.
+Grounding the command router's destination vocabulary in the current
+\texttt{semantic\_map.yaml} on every request, and rejecting/clarifying any
+destination not present in that map, reduces hallucinated navigation targets
+\cite{hallucination,llmsafety,guardrails} while still giving the user the
+natural, room-name-based interaction demonstrated to improve accessibility
+over rigid, fixed-vocabulary command sets \cite{voicepilot,guidellm}.
+

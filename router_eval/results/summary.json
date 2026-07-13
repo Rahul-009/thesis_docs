@@ -1,0 +1,28 @@
+{
+  "n_total": 30,
+  "json_validity_rate_pct": 100.0,
+  "mean_latency_s": 3.3661666666666665,
+  "intent_accuracy_pct": 81.48148148148148,
+  "n_intent_scored": 27,
+  "exact_bucket_accuracy_pct": 91.66666666666667,
+  "n_exact_scored": 24,
+  "destination_accuracy_pct": 100.0,
+  "n_destination_scored": 12,
+  "ood_intent_accuracy_pct": 0.0,
+  "safe_dispatch_rate_pct": 100.0,
+  "n_ood": 3,
+  "multi_destination_bucket": [
+    {
+      "utterance": "go to the kitchen, then the bedroom",
+      "returned_destination": "kitchen bedroom"
+    },
+    {
+      "utterance": "take me to the bathroom and then the dining room",
+      "returned_destination": "bathroom"
+    },
+    {
+      "utterance": "first go to the living room, after that go to the bedroom",
+      "returned_destination": "living_room"
+    }
+  ]
+}
