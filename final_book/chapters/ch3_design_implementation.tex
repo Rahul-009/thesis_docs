@@ -8,36 +8,36 @@
 
 The system is designed as a modular integration of hardware and software
 components, split along the safety/AI boundary introduced in
-Chapter~2 (Fig.~\ref{fig:methodology-flow}). This section describes the
+Ch.~2 (Fig.~\ref{fig:methodology-flow}). This section describes the
 tools used to build the system, the physical hardware design, and the
 simulation environment used to validate navigation behaviour before hardware
 trials.
 
-\subsection{Modern Tools used}
+\subsection{Modern Tools Used}
 \label{sec:modern-tools}
 
 \begin{itemize}[leftmargin=1.6em]
-  \item \textbf{Robot Operating System 2 (ROS2)} as the middleware connecting
+  \item {Robot Operating System 2 (ROS2)} as the middleware connecting
     every subsystem via topics, services, and actions, chosen over ROS1 for
     its real-time-capable DDS transport and multi-process robustness
     \cite{rosperf2016,rosmaintainers2023}.
-  \item \textbf{Navigation2 (Nav2)} for the navigation stack  costmaps,
-    global/local planning, and recovery behaviours  built on the
-    \texttt{slam\_toolbox}-generated occupancy map \cite{nav2,nav2marathon2020}.
-  \item \textbf{SMAC2D Planner} for cost-aware, kinematically feasible global
-    path generation, and \textbf{Pure Pursuit} for smooth local trajectory
+  \item {Navigation2 (Nav2)} for the navigation stack costmaps,
+    global/local planning, and recovery behaviours built on the
+    \texttt{\seqsplit{slam\_toolbox}}-generated occupancy map \cite{nav2,nav2marathon2020}.
+  \item {SMAC2D Planner} for cost-aware, kinematically feasible global
+    path generation, and {Pure Pursuit} for smooth local trajectory
     tracking \cite{smac2d,purepursuit,ppst2023}.
-  \item \textbf{Gazebo} and \textbf{RViz} for simulation and visualisation of
+  \item {Gazebo} and {RViz} for simulation and visualisation of
     mapping, planning, and obstacle avoidance prior to hardware deployment.
-  \item \textbf{Moondream}, an edge-optimised vision-language model, for
+  \item {Moondream}, an edge-optimised vision-language model, for
     on-device scene understanding \cite{Moondream,siglip}.
-  \item \textbf{Qwen2.5-1.5B-Instruct}, served locally via \texttt{llama.cpp}
-    with grammar-constrained (GBNF) decoding, as the command router and
+  \item {Qwen2.5-1.5B-Instruct}, served locally via \texttt{llama.cpp}
+    with grammar constrained decoding (GBNF), as the command router and
     conversational-assistant model \cite{qwen25,llamacpp,gbnf2023}.
-  \item \textbf{whisper.cpp} / \textbf{faster-whisper} for on-device speech-to-text
-    and \textbf{Piper} for text-to-speech \cite{whisper,fasterwhisper,ctranslate2,piper,vits}.
-  \item \textbf{React} with \texttt{roslibjs} over a ROS2 web-bridge
-    websocket for the companion tablet/touchscreen interface, reused unchanged
+  \item {whisper.cpp} / {faster-whisper} for on-device speech-to-text
+    and {Piper} for text-to-speech \cite{whisper,fasterwhisper,ctranslate2,piper,vits}.
+  \item {React} with \texttt{roslibjs} over a ROS2 web-bridge
+    websocket for the companion tablet / touchscreen interface, reused unchanged
     from the published baseline system \cite{debnath2025iccit}.
 \end{itemize}
 
@@ -68,7 +68,7 @@ low centre of gravity. Key components are:
     Compute (Pi~5) and sensing (LIDAR, IMU, camera) are supplied from a
     dedicated, filtered regulator rail separate from the motor-drive rail,
     so that back-EMF and switching noise from the BLDC drivers cannot brown
-    out the compute stack mid-inference or mid-navigation  a failure mode
+    out the compute stack mid-inference or mid-navigation a failure mode
     that would otherwise silently degrade both the safety-critical control
     loop and any in-flight AI query at once.
   \item \textbf{User interface \& safety:} a companion tablet/touchscreen and
@@ -90,11 +90,11 @@ low centre of gravity. Key components are:
 \subsection{System Architecture}
 \label{sec:system-architecture}
 
-Fig.~\ref{fig:methodology-flow} (Chapter~2) showed the end-to-end data
+Fig.~\ref{fig:methodology-flow} (Ch.~2) showed the end-to-end data
 flow; this subsection describes the same system as a ROS2 process/node
 graph, which is what actually enforces the safety/AI separation of
-\S\ref{sec:design-overview}. Sensing and control run in one process group:
-the LIDAR driver, \texttt{slam\_toolbox}, AMCL localisation, and the full
+Ch.\ref{sec:design-overview}. Sensing and control run in one process group:
+the LIDAR driver, \texttt{\seqsplit{slam\_toolbox}}, AMCL localisation, and the full
 Nav2 stack (costmap, SMAC2D global planner, Pure Pursuit local controller)
 publish and subscribe to standard ROS2 topics and actions
 (\texttt{/scan}, \texttt{/odom}, \texttt{/cmd\_vel},
@@ -104,11 +104,11 @@ group: the command-router node (Qwen2.5-1.5B behind the local
 \texttt{llama.cpp} HTTP server) and the VLM lifecycle node (Moondream) each
 run as separate ROS2 nodes/processes from Nav2, communicating with it only
 indirectly, by issuing validated \texttt{NavigateToPose} goals or reading
-goal-status feedback  never by writing velocity commands directly. A
+goal-status feedback never by writing velocity commands directly. A
 third, minimal process, the hardware e-stop, sits outside ROS2 entirely,
 wired to cut motor power regardless of the state of either process group.
 This three-way separation (navigation process group / AI process group /
-hardware e-stop) is what allows the claim made throughout Chapters~1--2
+hardware e-stop) is what allows the claim made throughout Ch.~1--2
 and~6 that no AI component has direct authority over motor commands: it is
 enforced by process and topic-permission boundaries, not by convention or
 prompt design alone. Fig.~\ref{fig:node-graph-tree} redraws this structure
@@ -126,11 +126,11 @@ as a tree rooted at the overall system.
     \node[root] {Wheelchair System (ROS2 + hardware)}
       child { node {\textbf{Navigation Process Group}\\
         safety-critical, 10--30\,Hz\\
-        LIDAR, \texttt{slam\_toolbox}, AMCL, Nav2 --- sole writer of
+        LIDAR, \texttt{\seqsplit{slam\_toolbox}}, AMCL, Nav2 sole writer of
         \texttt{/cmd\_vel}} }
       child { node {\textbf{AI Process Group}\\
         best-effort, event-driven\\
-        Command router + VLM node --- no \texttt{/cmd\_vel} access} }
+        Command router + VLM node no \texttt{/cmd\_vel} access} }
       child { node {\textbf{Hardware E-Stop}\\
         outside ROS2, highest priority\\
         cuts motor power directly} };
@@ -148,11 +148,11 @@ Before any hardware trial, the full navigation stack was validated in a
 Gazebo simulation of a representative home environment
 (Fig.~\ref{fig:sim-views}), viewed from both a 3D perspective and a top-down
 (bird's-eye) angle to check spatial layout, obstacle placement, and free
-space. The simulated robot ran the same ROS2 nodes  \texttt{slam\_toolbox},
-Nav2, the SMAC2D planner, and Pure Pursuit  as the physical prototype,
-allowing mapping, localisation, path planning, and dynamic obstacle avoidance
-to be exercised safely and repeatably prior to hardware deployment. Simulation
-results are reported in Chapter~4.
+space. The simulated robot ran the same ROS2 nodes \texttt{\seqsplit{slam\_toolbox}},
+Nav2, the SMAC2D planner, and Pure Pursuit as the physical prototype,
+letting mapping, localisation, path planning, and dynamic obstacle avoidance
+be exercised safely and repeatably before any hardware trial. Simulation
+results are reported in Ch.~4.
 
 \begin{figure}[H]
   \centering
@@ -165,10 +165,72 @@ results are reported in Chapter~4.
   \label{fig:sim-views}
 \end{figure}
 
+\subsection{Camera Sensor and Coordinate-Frame Validation}
+\label{sec:camera-tf-validation}
+
+In addition to the LIDAR-based navigation checks of Ch.\ref{sec:simulation-design}, the
+simulated robot's URDF was validated to confirm that every coordinate frame required by
+sensor fusion, localisation, and the VLM extension was being broadcast correctly.
+Fig.~\ref{fig:tf-frames-robot} shows the robot model in RViz with each link's coordinate
+frame rendered as a red/green/blue axis triad, and Fig.~\ref{fig:tf-tree} shows the
+corresponding frame tree recorded with \texttt{tf2\_tools}' \texttt{view\_frames} utility:
+\texttt{base\_footprint} roots the tree through \texttt{base\_link} to the wheel, caster,
+LIDAR, IMU, and GPS links, with \texttt{camera\_link} additionally terminating in an
+optical frame used for image-based processing (\texttt{camera\_link\_optical}). Confirming
+this tree matched the intended kinematic design before hardware trials rules out a class of
+bug in which a missing or mis-parented transform silently breaks odometry fusion or the VLM
+node's ability to relate image content to the robot's frame of reference.
+
+With the frame tree confirmed, the simulated camera's \texttt{/camera/rgb/image\_raw} topic
+was inspected directly against the live Gazebo view using \texttt{rqt\_image\_view}
+(Fig.~\ref{fig:cam-view}), confirming the rendered feed matched the case-study home
+environment used for the navigation trials of Ch.\ref{sec:simulation-design}. As a basic
+pre-integration sanity check, a Canny edge-detection pass was run on a representative frame
+(Fig.~\ref{fig:edge-detection}); the clean recovery of furniture and doorway outlines
+confirms the simulated feed carries enough structural detail for downstream vision
+processing, ahead of wiring the topic into the Moondream VLM node described in
+Ch.\ref{sec:model-implementation}.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.42\linewidth]{assets/sim_urdf_bot/tf_frames_robot.png}
+  \caption{URDF coordinate frames rendered in RViz: each link (base, wheels, casters,
+    camera, IMU, GPS, LIDAR) publishes its own frame, shown here as red/green/blue axis
+    triads.}
+  \label{fig:tf-frames-robot}
+\end{figure}
+
+\begin{sidewaysfigure}
+  \centering
+  \includegraphics[width=0.95\textheight]{assets/sim_urdf_bot/view_frames.png}
+  \caption{Coordinate-frame tree recorded via \texttt{tf2\_tools view\_frames}, confirming
+    every sensor frame (wheels, casters, camera, IMU, GPS, LIDAR) is correctly parented
+    under \texttt{base\_link} and broadcasting.}
+  \label{fig:tf-tree}
+\end{sidewaysfigure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\linewidth]{assets/sim_cam_view/cam_view_kitchen.png}
+  \caption{Simulated RGB camera feed (\texttt{/camera/rgb/image\_raw}, right) inspected in
+    \texttt{rqt\_image\_view} against the corresponding Gazebo scene (left), confirming the
+    camera renders the case-study home environment as expected.}
+  \label{fig:cam-view}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\linewidth]{assets/edge_detection.png}
+  \caption{Canny edge detection applied to a representative simulated camera frame (left)
+    against the raw feed (right), used as a pre-integration sanity check that the rendered
+    scene carries sufficient structural detail for downstream vision processing.}
+  \label{fig:edge-detection}
+\end{figure}
+
 \section{Mathematical Formulation}
 \label{sec:mathematical-formulation}
 
-\textbf{Differential-drive kinematics.} With left/right wheel angular
+\textbf{Differential-drive kinematics:} With left/right wheel angular
 velocities $\omega_l, \omega_r$, wheel radius $r$, and wheel separation $L$,
 the robot's linear and angular velocity are
 \begin{equation}
@@ -179,7 +241,7 @@ the robot's linear and angular velocity are
 and the pose $(x, y, \theta)$ integrates as $\dot{x} = v\cos\theta$,
 $\dot{y} = v\sin\theta$, $\dot{\theta} = \omega$.
 
-\textbf{Sensor-fusion odometry.} Wheel-encoder odometry and IMU
+\textbf{Sensor-fusion odometry:} Wheel-encoder odometry and IMU
 measurements are fused with an extended Kalman filter to reduce the drift
 inherent to encoder-only dead reckoning. With state
 $\mathbf{x}_k = [x, y, \theta, v, \omega]^\top$, prediction and update steps
@@ -192,10 +254,10 @@ are
 where $\mathbf{u}_k$ is the encoder-derived control input, $\mathbf{z}_k$ is
 the IMU measurement, $h(\cdot)$ the measurement model, and $K_k$ the Kalman
 gain computed from the process- and measurement-noise covariances. The
-resulting fused odometry is what Fig.~\ref{fig:velocity-profile} (Chapter~4)
+resulting fused odometry is what Fig.~\ref{fig:velocity-profile} (Ch.~4)
 plots against raw sensor readings.
 
-\textbf{Pure Pursuit tracking.} Given a lookahead distance $l_d$ and the
+\textbf{Pure Pursuit tracking:} Given a lookahead distance $l_d$ and the
 lookahead point's lateral offset $y_{ld}$ from the robot frame, the
 commanded curvature is
 \begin{equation}
@@ -205,7 +267,7 @@ commanded curvature is
 which is converted to an angular-velocity command $\omega = v\kappa$ at the
 current commanded speed $v$ \cite{purepursuit}.
 
-\textbf{SMAC2D cost-aware planning.} The global planner searches for the
+\textbf{SMAC2D cost-aware planning:} The global planner searches for the
 minimum-cost path $P$ over the costmap $C$,
 \begin{equation}
   P^{*} = \arg\min_{P} \sum_{(i,j) \in P} \big(d(i,j) + \lambda\, C(i,j)\big),
@@ -226,28 +288,28 @@ on-device, within the RAM and thermal budget of a Raspberry Pi~5 (8~GB),
 without a dedicated ML accelerator \cite{edgesurvey,tinyml,ondevicesurvey}.
 
 \begin{itemize}[leftmargin=1.6em]
-  \item \textbf{Moondream} was selected for scene understanding because it is
+  \item {Moondream} was selected for scene understanding because it is
     purpose-built as a small, edge-optimised VLM (quantised INT8/INT4,
     $\sim$1.5--2~GB RAM) rather than a cloud-scale model requiring GPU
     inference \cite{Moondream,mobilevlm2023,llava2023}.
-  \item \textbf{Qwen2.5-1.5B-Instruct}, quantised (Q4 GGUF, $\sim$1~GB), was
+  \item {Qwen2.5-1.5B-Instruct}, quantised (Q4 GGUF, $\sim$1~GB), was
     chosen as a single unified model for both grammar-constrained command
     routing and freeform assistant chat, avoiding the RAM cost of hosting two
     separate LLMs; this is a deliberate upgrade over the general-purpose
     Ollama-served model used in the published baseline
     \cite{qwen25,ollama,debnath2025iccit,smallmodels}.
-  \item \textbf{whisper.cpp} (tiny/base, quantised) was chosen for STT for its
+  \item {whisper.cpp} (tiny/base, quantised) was chosen for STT for its
     low latency on short commands and mature CTranslate2-backed tooling
     \cite{whisper,fasterwhisper,ctranslate2}.
-  \item \textbf{Piper} was chosen for TTS as a fast, VITS-based, CPU-only
+  \item {Piper} was chosen for TTS as a fast, VITS-based, CPU-only
     synthesiser with acceptable voice quality for embedded use
     \cite{piper,vits}.
 \end{itemize}
 
-An approximate RAM budget on an 8~GB Pi~5  Moondream ($\sim$2~GB) +
+An approximate RAM budget on an 8~GB Pi~5 Moondream ($\sim$2~GB) +
 Qwen2.5-1.5B ($\sim$1~GB) + whisper ($\sim$0.3~GB) + ROS2/Nav2 and OS
-overhead  fits comfortably, leaving headroom validated during integration
-testing.
+overhead fits comfortably, leaving headroom that was confirmed during
+integration testing.
 
 \subsection{Model Description}
 \label{sec:model-description}
@@ -255,7 +317,7 @@ testing.
 Moondream pairs a SigLIP-style vision encoder \cite{siglip} with a compact
 autoregressive language decoder, projecting image features into the language
 model's embedding space so that a single forward pass can answer free-form
-visual questions  the same general recipe as larger visual-instruction-tuned
+visual questions the same general recipe as larger visual-instruction-tuned
 models such as LLaVA \cite{llava2023}, scaled down for edge deployment
 \cite{mobilevlm2023}. Qwen2.5-1.5B-Instruct is a decoder-only transformer
 \cite{attention,qwen25} instruction-tuned for both structured output
@@ -268,10 +330,10 @@ directly from text without a separate vocoder stage \cite{vits}.
 \subsection{Model Implementation}
 \label{sec:model-implementation}
 
-\textbf{Command router.} Qwen2.5-1.5B-Instruct is served locally via
+\textbf{Command router:} Qwen2.5-1.5B-Instruct is served locally via
 \texttt{llama.cpp} \cite{llamacpp} behind an OpenAI-compatible HTTP API on
 loopback only. On every request, the system prompt is rebuilt from the
-current \texttt{semantic\_map.yaml}, so the model only ever knows about rooms
+current \texttt{\seqsplit{semantic\_map.yaml}}, so the model only ever knows about rooms
 that actually exist. Output is constrained by a GBNF grammar
 \cite{gbnf2023} to a fixed JSON schema:
 
@@ -280,18 +342,18 @@ root ::= "{" ws "\"intent\":" ws intent "," ws
          "\"destination\":" ws dest "," ws "\"query\":" ws query ws "}"
 intent ::= "\"navigate\"" | "\"stop\"" | "\"vlm_query\""
          | "\"teach_location\"" | "\"chat\"" | "\"unknown\""
-dest  ::= "null" | string
+dest ::= "null" | string
 query ::= "null" | string
 \end{lstlisting}
 
 Before any \texttt{navigate} intent reaches Nav2, a validation layer checks
-that \texttt{destination} exists in \texttt{semantic\_map.yaml}; if it does
+that \texttt{destination} exists in \texttt{\seqsplit{semantic\_map.yaml}}; if it does
 not, the system asks a clarifying question via TTS instead of guessing
-\cite{hallucination,llmsafety,guardrails}. Every incoming utterance  even
-mid conversational-chat session  is classified by this router first, so a
+\cite{hallucination,llmsafety,guardrails}. Every incoming utterance even
+mid conversational-chat session is classified by this router first, so a
 spoken ``stop'' always pre-empts an ongoing chat reply.
 
-\textbf{VLM node.} Moondream is loaded once at ROS2 lifecycle
+\textbf{VLM node:} Moondream is loaded once at ROS2 lifecycle
 \texttt{on\_configure}, not per request, and inference runs in a separate
 thread from the ROS2 executor so the node remains responsive to other topics
 (e-stop, diagnostics) while a query is in flight. A one-slot frame buffer
@@ -299,7 +361,7 @@ always answers using the most recent camera image rather than queueing stale
 frames, and queries are timed out (and reported gracefully) if inference
 exceeds roughly 8~s.
 
-\textbf{Node graph and safety separation.} The command-router and VLM nodes
+\textbf{Node graph and safety separation:} The command-router and VLM nodes
 run as separate ROS2 processes from Nav2, so that a crash or resource
 exhaustion in either AI component cannot take down the navigation stack. A
 text-to-speech priority queue arbitrates shared audio output, allowing

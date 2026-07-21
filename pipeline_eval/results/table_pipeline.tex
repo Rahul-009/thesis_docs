@@ -1,0 +1,29 @@
+\begin{table}[H]
+  \centering
+  \small
+  \caption{\textbf{Preliminary -- measured} end-to-end pipeline metrics: full
+    round trip TTS(fabricated spoken input)$\to$STT$\to$router$\to$VLM(for
+    scene-understanding queries)$\to$response$\to$TTS, on a 13-item curated
+    set (8 vlm\_query / 5 other-intent), measured on the development
+    workstation. Cascading routing-error rate isolates STT-induced routing
+    changes from router errors proper (\S\ref{sec:pipeline-eval}).}
+  \label{tab:pipeline-metrics}
+  \begin{tabular}{@{}lc@{}}
+    \toprule
+    \textbf{Metric} & \textbf{Measured value} \\
+    \midrule
+    Mean input WER (TTS-in $\to$ STT)     & 3.8\% \\
+    Recognized-text routing accuracy      & 100.0\% (4/4) \\
+    Cascading error rate (full JSON incl.\ query wording) & 15.4\% (2/13) \\
+    Cascading error rate (intent+destination only) & 0.0\% (0/13) \\
+    VLM answer accuracy (post-STT)        & 87.5\% (7/8) \\
+    VLM hallucination rate                & 50.0\% (1/2) \\
+    Mean STT latency                      & 0.760~s \\
+    Mean router latency                   & 2.904~s \\
+    Mean VLM latency (vlm\_query only)    & 2.731~s \\
+    Mean response-TTS latency             & 0.344~s \\
+    Mean total end-to-end latency         & 5.688~s \\
+    Response completeness (text \& audio) & 100.0\% (13/13) \\
+    \bottomrule
+  \end{tabular}
+\end{table}

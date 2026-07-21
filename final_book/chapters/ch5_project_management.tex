@@ -11,29 +11,29 @@
 \label{sec:workplan}
 
 The project was executed in two stages consistent with the methodology of
-Chapter~2: a first stage delivering the validated navigation and
+Ch.~2: a first stage delivering the validated navigation and
 conversational-control baseline reported in \cite{debnath2025iccit}, and a
 second stage extending that baseline with on-device VLM scene understanding.
 The major tasks were:
 
 \begin{enumerate}[leftmargin=1.6em]
-  \item \textbf{Literature review and requirement analysis}  surveying
-    existing autonomous-wheelchair and LLM/VLM-robotics work
-    (Chapter~1) to identify the research gap and define objectives.
-  \item \textbf{SLAM and navigation stack setup}  ROS2, \texttt{slam\_toolbox},
+  \item \textbf{Literature review and requirement analysis:} surveying
+    existing autonomous wheelchair and LLM/VLM-robotics work
+    (Ch.~1) to identify the research gap and define objectives.
+  \item \textbf{SLAM and navigation stack setup:} ROS2, \texttt{\seqsplit{slam\_toolbox}},
     Nav2, SMAC2D planner, and Pure Pursuit tracker configuration and tuning
     in simulation.
-  \item \textbf{Hardware assembly}  3D-printed chassis fabrication,
+  \item \textbf{Hardware assembly:} 3D-printed chassis fabrication,
     integration of LIDAR, IMU, wheel encoders, compute (Raspberry Pi),
     motor controller (ESP32), motors, and battery.
-  \item \textbf{Command-router development}  LLM serving, prompt/grammar
-    design, and \texttt{semantic\_map.yaml}-based destination validation.
-  \item \textbf{VLM integration}  on-device vision-language model
+  \item \textbf{Command-router development:} LLM serving, prompt/grammar
+    design, and destination validation against \texttt{\seqsplit{semantic\_map.yaml}}.
+  \item \textbf{VLM integration:} on-device vision-language model
     deployment, ROS2 lifecycle node implementation, and threaded/timeout-safe
     inference.
-  \item \textbf{Testing and evaluation}  simulation trials, hardware
-    trials, and command-router evaluation (Chapter~4).
-  \item \textbf{Documentation and thesis writing}  consolidating the above
+  \item \textbf{Testing and evaluation:} simulation trials, hardware
+    trials, and command-router evaluation (Ch.~4).
+  \item \textbf{Documentation and thesis writing:} consolidating the above
     into the conference paper \cite{debnath2025iccit} and this thesis.
 \end{enumerate}
 
@@ -70,7 +70,7 @@ eight months, spanning both the baseline system (published as
 Table~\ref{tab:risk} summarises the principal risks identified during
 planning and the mitigation adopted for each. Risks were reviewed
 informally at the end of each project stage (Table~\ref{tab:gantt}) and
-mitigations adjusted as the two-phase methodology (Chapter~2) progressed
+mitigations adjusted as the two-phase methodology (Ch.~2) progressed
 from baseline to VLM extension.
 
 \begin{table}[H]
@@ -87,25 +87,25 @@ from baseline to VLM extension.
         software work already in progress rather than blocking it. \\
     Raspberry Pi~5 thermal throttling under sustained VLM/LLM inference
       & Active cooling specified from the outset
-        (\S\ref{sec:hardware-design}); event-driven (not continuous)
+        (Ch.\ref{sec:hardware-design}); event-driven (not continuous)
         inference design keeps average CPU load well below sustained
         worst-case. \\
-    Phase~1/Phase~2 integration risk  the VLM extension breaking the
+    Phase~1/Phase~2 integration risk the VLM extension breaking the
       already-validated navigation baseline
       & Strict process-level separation between Nav2 and the AI nodes
-        (\S\ref{sec:model-implementation}) means the VLM/router can be
+        (Ch.\ref{sec:model-implementation}) means the VLM/router can be
         developed and even crash without modifying or destabilising the
         published, already-evaluated navigation code path. \\
     Command-router misclassification producing an unsafe or unintended
       navigation goal
       & Grammar-constrained JSON output plus mandatory
-        \texttt{semantic\_map.yaml} destination validation
-        (\S\ref{sec:model-implementation}); unrecognised destinations
+        \texttt{\seqsplit{semantic\_map.yaml}} destination validation
+        (Ch.\ref{sec:model-implementation}); unrecognised destinations
         fail safe to a clarifying question rather than a guessed goal. \\
     On-device model quality (router/VLM) insufficient at the chosen
       parameter count
       & Model sizes chosen with a documented upgrade path (e.g.\ 0.5B
-        $\rightarrow$ 1.5B router, Chapter~3, \S\ref{sec:model-selection});
+        $\rightarrow$ 1.5B router, Ch.~3, Ch.\ref{sec:model-selection});
         RAM budget left headroom to accommodate a larger model without a
         hardware change. \\
     \bottomrule
@@ -129,8 +129,8 @@ than requiring a new build.
 Effort was front-loaded toward the navigation and command-routing baseline
 (Table~\ref{tab:gantt}, months 1--5), reflecting its role as the
 safety-critical foundation that the VLM extension would later build on
-without being permitted to compromise it (\S\ref{sec:design-overview}).
-Simulation-first development in Gazebo (\S\ref{sec:simulation-design})
+without being permitted to compromise it (Ch.\ref{sec:design-overview}).
+Simulation-first development in Gazebo (Ch.\ref{sec:simulation-design})
 was used throughout both stages specifically to de-risk hardware time:
 navigation, planning, and command-routing behaviour were iterated on
 safely and repeatably before being committed to the physical prototype,
@@ -139,7 +139,7 @@ spent on integration and calibration rather than on debugging logic that
 could have been caught in simulation. The VLM extension's shorter
 timeline (months~6--7) was possible precisely because it reused this
 already-validated platform rather than starting a new build cycle, which
-is also why its overall equipment cost (\S\ref{sec:equipment-estimation})
+is also why its overall equipment cost (Ch.\ref{sec:equipment-estimation})
 reflects only the incremental camera and compute upgrade rather than a
 full second prototype.
 
@@ -147,7 +147,7 @@ full second prototype.
 \label{sec:equipment-estimation}
 
 Table~\ref{tab:bom} gives an itemised bill of materials for the complete,
-fully-specified system  including the 2D LIDAR, companion tablet, and a
+fully-specified system including the 2D LIDAR, companion tablet, and a
 full-capacity battery pack. The published baseline reports a total prototype
 component cost on the order of BDT 110{,}000 for this full specification,
 driven primarily by power, sensing, and drive components (battery, motors,
@@ -155,7 +155,7 @@ LiDAR, and tablet) \cite{debnath2025iccit}; the breakdown below is an
 extrapolated itemisation consistent with that reported total, since the
 original publication gives only the aggregate figure. The physical prototype
 built and evaluated for this thesis is a partial, lower-cost realisation of
-this specification, as detailed in \S\ref{sec:financial-estimation}.
+this specification, as detailed in Ch.\ref{sec:financial-estimation}.
 
 \begin{table}[H]
   \centering
@@ -194,10 +194,10 @@ and the touchscreen tablet (BDT 20{,}000) line items, and substitutes a
 lower-cost Li-ion battery pack (approximately BDT 3{,}000) for the
 BDT~15{,}000 battery-and-charging-dock item costed in Table~\ref{tab:bom}.
 Removing these components and substituting the lower-cost battery brings the
-actual as-built prototype cost to approximately BDT 45{,}500  roughly 40\%
-of the full-specification estimate  which was sufficient to validate the
+actual as-built prototype cost to approximately BDT 45{,}500 roughly 40\%
+of the full-specification estimate which was sufficient to validate the
 navigation, sensor-fusion, and command-routing subsystems reported in
-Chapter~4 without the expense of the full sensing and interface package.
+Ch.~4 without the expense of the full sensing and interface package.
 
 For a complete, deployment-ready unit matching the full specification in
 Table~\ref{tab:bom}, cost can be further reduced through lower-cost sensor

@@ -15,8 +15,10 @@
 \tableofcontents                       % vi--vii
 \clearpage
 \listoffigures                         % List of Figures
+\addcontentsline{toc}{chapter}{List of Figures}
 \clearpage
 \listoftables                          % List of Tables
+\addcontentsline{toc}{chapter}{List of Tables}
 \clearpage
 \input{frontmatter/abbreviations}      % List of Abbreviations
 \input{frontmatter/symbols}            % List of Symbols
@@ -38,6 +40,7 @@
 \nocite{attention}
 \bibliographystyle{ieeetr}
 % \bibliography{refs}
+\addcontentsline{toc}{chapter}{References}
 \bibliography{refsv2}
 
 % ============ APPENDIX ======================================================

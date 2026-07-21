@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Wheelchair Assistant &mdash; Pipeline Demo</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Autonomous Wheelchair Assistant</h1>
+    <p class="subtitle">Full pipeline demo: input &rarr; STT &rarr; router &rarr; VLM &rarr; response (text + speech)</p>
+  </header>
+
+  <main>
+    <section class="panel" id="scene-panel">
+      <h2>Current camera frame</h2>
+      <img id="scene-preview" alt="Selected camera-frame stand-in" />
+      <select id="scene-select"></select>
+      <p class="hint">Only used if your command routes to a scene-understanding (vlm_query) intent.</p>
+    </section>
+
+    <section class="panel" id="input-panel">
+      <h2>Speak or type a command</h2>
+      <textarea id="text-input" placeholder="e.g. &quot;What's on the kitchen table?&quot; or &quot;take me to the bedroom&quot;" rows="3"></textarea>
+      <div class="controls">
+        <button id="send-btn" class="primary">Send</button>
+        <button id="record-btn">&#127908; Record</button>
+        <span id="record-status" class="hint"></span>
+      </div>
+    </section>
+
+    <section class="panel" id="output-panel">
+      <h2>Response</h2>
+      <div id="output-empty" class="hint">Nothing yet &mdash; send a command above.</div>
+      <div id="output-content" hidden>
+        <div class="field" id="field-recognized" hidden>
+          <label>Recognized text (STT)</label>
+          <div class="value mono" id="val-recognized"></div>
+        </div>
+        <div class="field">
+          <label>Router decision</label>
+          <pre class="value mono" id="val-router"></pre>
+        </div>
+        <div class="field" id="field-vlm" hidden>
+          <label>VLM answer</label>
+          <div class="value" id="val-vlm"></div>
+        </div>
+        <div class="field">
+          <label>Final response</label>
+          <div class="value response-text" id="val-response"></div>
+          <audio id="response-audio" controls autoplay></audio>
+        </div>
+        <div class="field">
+          <label>Latency</label>
+          <div class="value mono" id="val-latency"></div>
+        </div>
+      </div>
+      <div id="output-error" class="error" hidden></div>
+    </section>
+  </main>
+
+  <section class="panel" id="history-panel">
+    <h2>Turn history</h2>
+    <div id="history-list"></div>
+  </section>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

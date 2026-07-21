@@ -1,0 +1,142 @@
+RAJSHAHI UNIVERSITY OF ENGINEERING & TECHNOLOGY
+Department of Electrical & Computer Engineering
+Course No.: ECE 4000  Course Title: Thesis/Project
+Supervisor's Logbook for Student's Weekly Progress
+
+============================================================
+4th Year Odd - Phase 1: Navigation & Command-Router Baseline
+============================================================
+
+Week 1
+Activity/Progress/Remarks: Literature review on autonomous wheelchair
+navigation and LLM/VLM-robotics; identified the research gap.
+Signature:
+
+Week 2
+Activity/Progress/Remarks: Finalized problem statement and objectives;
+drafted thesis proposal outline with supervisor.
+Signature:
+
+Week 3
+Activity/Progress/Remarks: Set up ROS2 development environment; began SLAM
+(slam_toolbox) configuration in simulation.
+Signature:
+
+Week 4
+Activity/Progress/Remarks: Built Gazebo simulation of the case-study home
+environment; tuned SLAM occupancy mapping.
+Signature:
+
+Week 5
+Activity/Progress/Remarks: Implemented Nav2 stack with the SMAC2D global
+planner; ran initial path-planning trials in simulation.
+Signature:
+
+Week 6
+Activity/Progress/Remarks: Tuned Pure Pursuit local tracker; validated
+dynamic obstacle avoidance in simulation.
+Signature:
+
+Week 7
+Activity/Progress/Remarks: Began hardware assembly: 3D-printed chassis
+fabrication and component layout planning.
+Signature:
+
+Week 8
+Activity/Progress/Remarks: Integrated LIDAR, IMU, and wheel encoders on the
+physical chassis; verified sensor topics in ROS2.
+Signature:
+
+Week 9
+Activity/Progress/Remarks: Assembled compute (Raspberry Pi) and
+motor-control (ESP32) subsystems; wired motors and battery.
+Signature:
+
+Week 10
+Activity/Progress/Remarks: Began command-router development: local LLM
+serving setup and initial prompt/grammar design.
+Signature:
+
+Week 11
+Activity/Progress/Remarks: Implemented grammar-constrained JSON output with
+destination validation against the semantic map.
+Signature:
+
+Week 12
+Activity/Progress/Remarks: Ran baseline navigation and command-router
+evaluation trials in simulation and on hardware.
+Signature:
+
+Week 13
+Activity/Progress/Remarks: Consolidated baseline results; began drafting
+the conference paper submission.
+Signature:
+
+============================================================
+4th Year Even - Phase 2: VLM Extension & Thesis Completion
+============================================================
+
+Week 1
+Activity/Progress/Remarks: Reviewed candidate on-device VLM models; selected
+Moondream for scene understanding.
+Signature:
+
+Week 2
+Activity/Progress/Remarks: Set up local VLM serving (Ollama); tested initial
+scene-description queries.
+Signature:
+
+Week 3
+Activity/Progress/Remarks: Designed ROS2 lifecycle node for VLM integration
+with threaded, timeout-safe inference.
+Signature:
+
+Week 4
+Activity/Progress/Remarks: Integrated VLM node with the command router;
+extended grammar to a vlm_query intent.
+Signature:
+
+Week 5
+Activity/Progress/Remarks: Mounted USB camera on the hardware prototype;
+validated live camera feed in ROS2/RViz.
+Signature:
+
+Week 6
+Activity/Progress/Remarks: Conducted preliminary VLM scene-understanding
+evaluation (accuracy, hallucination rate).
+Signature:
+
+Week 7
+Activity/Progress/Remarks: Measured VLM inference latency on the
+development workstation (GPU vs. CPU-only).
+Signature:
+
+Week 8
+Activity/Progress/Remarks: Ran on-device VLM latency evaluation directly on
+the Raspberry Pi 5 target hardware.
+Signature:
+
+Week 9
+Activity/Progress/Remarks: Built end-to-end pipeline evaluation harness
+(STT -> router -> VLM -> TTS round trip).
+Signature:
+
+Week 10
+Activity/Progress/Remarks: Developed a browser-based live-demo web
+interface for the full pipeline.
+Signature:
+
+Week 11
+Activity/Progress/Remarks: Compiled the reproducibility map; consolidated
+all evaluation results for the Results chapter.
+Signature:
+
+Week 12
+Activity/Progress/Remarks: Drafted remaining thesis chapters: Social &
+Environmental Influence, Complex Engineering Problems.
+Signature:
+
+Week 13
+Activity/Progress/Remarks: Finalized the thesis document, ran plagiarism/AI
+checks, and prepared for submission and defense.
+Signature:

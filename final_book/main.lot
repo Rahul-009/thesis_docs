@@ -2,22 +2,24 @@
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {4.1}{\ignorespaces Performance metrics of the baseline LLM command router (reproduced from \cite {debnath2025iccit}).}}{18}{table.caption.17}%
-\contentsline {table}{\numberline {4.2}{\ignorespaces \textbf {Preliminary measured} Moondream VLM scene-understanding metrics, on a 28-item curated VQA set (7 representative indoor scene images) served locally via Ollama on the development workstation (not yet the Pi~5 deployment target); not a validated case-study result.}}{19}{table.caption.18}%
-\contentsline {table}{\numberline {4.3}{\ignorespaces Moondream inference latency: GPU-offloaded vs CPU-only, measured on the development workstation (Intel Core i9-12900H CPU / NVIDIA RTX 3060 GPU), same 28-item VQA set, identical answer content on both devices (wording occasionally differs due to floating-point kernel differences between backends).}}{20}{table.caption.19}%
-\contentsline {table}{\numberline {4.4}{\ignorespaces Moondream VLM scene-understanding metrics measured on-device on the Raspberry Pi 5 (CPU-only), same 28-item curated VQA set used for the development-workstation measurement (Table~\ref {tab:vlm-metrics}, Table~\ref {tab:vlm-cpu-gpu}).}}{21}{table.caption.20}%
-\contentsline {table}{\numberline {4.5}{\ignorespaces Speech I/O pipeline metrics: Piper TTS (\texttt {en\_US-lessac-medium}) synthesising, and faster-whisper (\texttt {base}, int8) transcribing back, the same 30-item curated utterance set used in Table~\ref {tab:router-comparison}; measured on the development workstation (CPU). Word error rate is a TTS$\to $STT round trip against the original text, not STT on real human speech.}}{22}{table.caption.21}%
-\contentsline {table}{\numberline {4.6}{\ignorespaces Command-router design comparison.}}{23}{table.caption.22}%
-\contentsline {table}{\numberline {4.7}{\ignorespaces Comparison against representative autonomous-wheelchair and LLM/VLM-driven navigation systems.}}{24}{table.caption.23}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Performance metrics of the baseline LLM command router (from \cite {debnath2025iccit}).}}{21}{table.caption.24}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Moondream VLM scene-understanding metrics, on a 28-item curated VQA set (7 representative indoor scene images) served locally via Ollama on the development workstation (not yet the Pi~5 deployment target); not a validated case-study result.}}{22}{table.caption.25}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Moondream inference latency: GPU-offloaded vs CPU-only, measured on the development workstation (Intel Core i9-12900H CPU / NVIDIA RTX 3060 GPU), same 28-item VQA set, identical answer content on both devices (wording occasionally differs due to floating-point kernel differences between backends).}}{23}{table.caption.26}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Moondream VLM scene-understanding metrics measured on-device on the Raspberry Pi 5 (CPU-only), same 28-item curated VQA set used for the development-workstation measurement (Table~\ref {tab:vlm-metrics}, Table~\ref {tab:vlm-cpu-gpu}).}}{24}{table.caption.27}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces Speech I/O pipeline metrics: Piper TTS (\texttt {en\_US-lessac-medium}) synthesising, and faster-whisper (\texttt {base}, int8) transcribing back, the same 30-item curated utterance set used in Table~\ref {tab:router-comparison}; measured on the development workstation (CPU). Word error rate is a TTS$\to $STT round trip against the original text, not STT on real human speech.}}{25}{table.caption.28}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces end-to-end pipeline metrics, full round trip TTS$\to $STT$\to $router$\to $VLM$\to $ response$\to $TTS, on a 13-item curated set (8 vlm\_query / 5 other-intent), measured on the development workstation.}}{26}{table.caption.29}%
+\contentsline {table}{\numberline {4.7}{\ignorespaces Command-router design comparison.}}{29}{table.caption.31}%
+\contentsline {table}{\numberline {4.8}{\ignorespaces Comparison against representative autonomous-wheelchair and LLM/VLM-driven navigation systems.}}{29}{table.caption.32}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {5.1}{\ignorespaces Project timeline (months 1--8).}}{27}{table.caption.24}%
-\contentsline {table}{\numberline {5.2}{\ignorespaces Key project risks and mitigations.}}{28}{table.caption.25}%
-\contentsline {table}{\numberline {5.3}{\ignorespaces Itemised equipment estimation (extrapolated from the reported aggregate cost in \cite {debnath2025iccit}).}}{29}{table.caption.26}%
+\contentsline {table}{\numberline {5.1}{\ignorespaces Project timeline (months 1--8).}}{32}{table.caption.33}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Key project risks and mitigations.}}{33}{table.caption.34}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Itemised equipment estimation (extrapolated from the reported aggregate cost in \cite {debnath2025iccit}).}}{34}{table.caption.35}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {7.1}{\ignorespaces Range of Complex Engineering Problem solving addressed by this project.}}{35}{table.caption.27}%
-\contentsline {table}{\numberline {7.2}{\ignorespaces Range of Complex Engineering Activities addressed by this project.}}{36}{table.caption.28}%
+\contentsline {table}{\numberline {7.1}{\ignorespaces Addressing Complex Engineering Problems.}}{42}{table.caption.36}%
+\contentsline {table}{\numberline {7.2}{\ignorespaces Addressing Complex Engineering Activities.}}{43}{table.caption.37}%
+\contentsline {table}{\numberline {7.3}{\ignorespaces Addressing Knowledge Profile.}}{44}{table.caption.38}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {8.1}{\ignorespaces Limitations of the current system, their impact, and mitigation path.}}{39}{table.caption.29}%
+\contentsline {table}{\numberline {8.1}{\ignorespaces Limitations of the current system, their impact, and mitigation path.}}{46}{table.caption.39}%
 \addvspace {10\p@ }
-\contentsline {table}{\numberline {A.1}{\ignorespaces Reproducibility map for Chapter~4 results.}}{49}{table.caption.34}%
+\contentsline {table}{\numberline {A.1}{\ignorespaces Reproducibility map for Ch.~4 results.}}{53}{table.A.1}%

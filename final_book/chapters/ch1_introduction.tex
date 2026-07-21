@@ -10,18 +10,18 @@
 This thesis presents an AI-enhanced autonomous wheelchair that
 combines ROS2-based semantic indoor navigation, a grammar-constrained
 language-model command router, and an on-device vision-language model (VLM)
-for scene understanding. The system's navigation and conversational-control
-core  LIDAR-based SLAM, SMAC2D global planning, Pure Pursuit tracking,
-sensor-fusion odometry, and an LLM-driven command router  was implemented,
-simulated, built as a hardware prototype, and empirically validated, with the
-resulting system published as a peer-reviewed conference paper
-\cite{debnath2025iccit}. This thesis extends that validated baseline with the
-contribution named in its title: an edge-deployed VLM that lets the
+for scene understanding. The navigation and conversational-control core 
+LIDAR-based SLAM, SMAC 2D global planning, Pure Pursuit tracking,
+sensor-fusion odometry, and an LLM-driven command router was implemented,
+simulated, built as a hardware prototype, and validated experimentally, and
+the resulting system was published as a peer-reviewed conference paper
+\cite{debnath2025iccit}. This thesis builds on that validated baseline with
+the contribution named in its title: an edge-deployed VLM that lets the
 wheelchair answer natural-language questions about its surroundings, paired
 with a stricter safety/AI architectural separation and semantic,
 named-waypoint navigation. Together, these form an accessible, offline,
-edge-deployable mobility platform intended for individuals with physical
-disabilities who require indoor autonomous transportation.
+edge-deployable mobility platform for people with physical disabilities who
+need indoor autonomous transportation.
 
 \section{Background and Motivation}
 \label{sec:motivation}
@@ -31,9 +31,9 @@ individuals with severe motor impairments, but conventional electric
 wheelchairs are controlled manually via joysticks or switch interfaces that
 assume a level of upper-body strength, fine motor control, or sustained
 attention that many users do not have \cite{bakouri2022,cui2024}. Autonomous
-wheelchair research has sought to relax this requirement by adding robotic
-navigation  LIDAR/SLAM-based mapping, obstacle avoidance, and automated
-path following  so that a user can specify a destination rather than
+wheelchair research has tried to relax this requirement by adding robotic
+navigation LIDAR/SLAM-based mapping, obstacle avoidance, and automated
+path following so that a user can specify a destination instead of
 continuously steering \cite{saleh2025,bandara2023,nasri2016}. However, most
 existing autonomous wheelchairs stop at navigation: they accept a fixed,
 narrow vocabulary of commands and give the user no way to ask about their
@@ -47,15 +47,15 @@ assistive device is meant to serve. Recent advances in large language models
 natural-language understanding and visual scene description directly on
 low-power edge hardware \cite{qwen25,Moondream,mobilevlm2023}, motivating a
 wheelchair that is simultaneously safe to navigate with, natural to talk to,
-and able to describe what it sees  while remaining fully usable offline,
-without dependence on cloud connectivity or recurring cost.
+and able to describe what it sees while remaining fully usable offline,
+with no dependence on cloud connectivity or recurring cost.
 
 \section{Literature Review}
 \label{sec:litrev}
 
 \subsection{Case 1}
 \label{sec:case1-litrev}
-\textbf{SLAM- and sensor-fusion-based autonomous wheelchair navigation.}
+SLAM- and sensor-fusion-based autonomous wheelchair navigation.
 Cui et al.\ combined LiDAR, IMU, and multimodal user interaction (gesture,
 voice, head posture) for robust mapping and navigation, achieving position
 errors within 10~cm \cite{cui2024}. Bandara et al.\ proposed a hybrid
@@ -81,8 +81,8 @@ reason about its surroundings.
 
 \subsection{Case 2}
 \label{sec:case2-litrev}
-\textbf{LLM/VLM-driven conversational and vision-language robot
-interaction.} Padmanabha et al.'s VoicePilot demonstrated LLMs as speech
+LLM/VLM-driven conversational and vision-language robot
+interaction. Padmanabha et al.'s VoicePilot demonstrated LLMs as speech
 interfaces for physically assistive robots, showing that natural dialogue can
 replace fixed command sets for users with motor impairments
 \cite{voicepilot}. Zhang et al.'s NavigPT and Song et al.'s Guide-LLM both
@@ -107,11 +107,11 @@ device's obstacle-avoidance loop requires.
 
 \subsection{Case 3}
 \label{sec:case3-litrev}
-\textbf{Edge and on-device AI deployment constraints.} A separate body of
+Edge and on-device AI deployment constraints. A separate body of
 work addresses the practical constraints of running modern language and
 vision-language models outside the data centre. Surveys of edge and
 embedded machine learning consistently identify RAM footprint, sustained
-thermal draw, and inference latency  rather than raw model accuracy  as
+thermal draw, and inference latency rather than raw model accuracy as
 the binding constraints once a model moves from a GPU server to
 battery-powered, passively or lightly cooled hardware
 \cite{edgesurvey,tinyml,ondevicesurvey}. Quantisation (reducing model
@@ -119,7 +119,7 @@ weights from 16/32-bit floating point to 8-bit or 4-bit integer
 representations) is the dominant technique for fitting billion-parameter
 LLMs and VLMs into single-digit-gigabyte RAM budgets at acceptable quality
 loss, and is exactly the mechanism this thesis relies on for both the
-command-router LLM and the VLM (\S\ref{sec:model-selection})
+command-router LLM and the VLM (Ch.\ref{sec:model-selection})
 \cite{qwen25,Moondream}. This literature also motivates a specific design
 posture: because edge inference is inherently slower and less predictable
 than cloud inference, systems that place any AI component on a
@@ -140,24 +140,25 @@ safety-critical navigation stack. No system reviewed combines: (i) validated
 ROS2/Nav2-based semantic indoor navigation, (ii) a grammar-constrained,
 locally hosted LLM command router with map-grounded validation to prevent
 hallucinated destinations, and (iii) an on-device VLM for scene-understanding
-queries  all within a single architecture that explicitly, structurally
+queries all within a single architecture that explicitly, structurally
 separates deterministic safety-critical control from best-effort AI
-inference, and that runs entirely offline on edge hardware. This is the gap this thesis addresses.
+inference, and that runs entirely offline on edge hardware. Closing that
+combined gap is what this thesis sets out to do.
 
 \section{Problem Statement}
 \label{sec:problem-statement}
 
-Concretely: existing autonomous wheelchairs either navigate reliably but
+In short, existing autonomous wheelchairs either navigate reliably but
 cannot be talked to or asked about their surroundings, or they support
 natural-language interaction but are not built on, or validated against, a
-safety-critical navigation stack  and no existing system does both while
+safety-critical navigation stack and no existing system does both while
 running entirely on offline, edge-deployable hardware. This thesis asks
 whether an on-device vision-language model and a grammar-constrained
 language-model command router can be added to a validated ROS2/Nav2
 navigation stack to give a wheelchair natural-language scene-understanding
 and conversational control, without weakening the deterministic safety
-guarantees  hardware e-stop, LIDAR-based obstacle avoidance, and
-validated-destination navigation  that a mobility device carrying a
+guarantees hardware e-stop, LIDAR-based obstacle avoidance, and
+validated-destination navigation that a mobility device carrying a
 person must provide.
 
 \section{Objectives}
@@ -176,25 +177,27 @@ person must provide.
     command router that maps natural-language voice and text input to
     validated navigation, stop, scene-query, and conversational-chat intents.
   \item Integrate an on-device vision-language model to provide natural-
-    language scene-understanding responses to user queries about the
+    language scene understanding responses to user queries about the
     wheelchair's surroundings.
   \item Evaluate the resulting system's navigation accuracy, command-routing
     accuracy and latency, and (as a preliminary framework pending full user
-    testing) VLM scene-understanding quality, in representative indoor
+    testing) VLM scene understanding quality, in representative indoor
     environments.
 \end{enumerate}
+
+\newpage
 
 \section{Thesis Outline}
 \label{sec:outline}
 
-Chapter~2 describes the two-phase research methodology and the indoor
-case-study environment used throughout development. Chapter~3 details the
+Ch.~2 describes the two-phase research methodology and the indoor
+case-study environment used throughout development. Ch.~3 details the
 system's hardware and software design, mathematical formulation, and model
-implementation. Chapter~4 reports navigation, command-routing, and
+implementation. Ch.~4 reports navigation, command-routing, and
 (preliminary) VLM results, and compares the system against the state of the
-art. Chapter~5 covers project planning and cost estimation. Chapter~6
+art. Ch.~5 covers project planning and cost estimation. Ch.~6
 discusses the system's social, environmental, and sustainability
-implications. Chapter~7 addresses the work's complex engineering problems and
+implications. Ch.~7 addresses the work's complex engineering problems and
 activities per the programme's outcome-based education requirements.
-Chapter~8 concludes the thesis, states its limitations, and outlines future
+Ch.~8 concludes the thesis, states its limitations, and outlines future
 work.

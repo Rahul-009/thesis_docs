@@ -8,83 +8,105 @@
 \phantomsection
 \addcontentsline{toc}{section}{A. Plagiarism Report}
 
-% Insert the plagiarism-checker summary page here (e.g. Turnitin). The accepted
-% maximum is 25\%. Replace this placeholder with the report page/screenshot.
-\figplaceholder{Plagiarism report}
+This thesis was checked for textual similarity using Turnitin. The overall
+similarity index was \textbf{15\%}, within the RUET-specified maximum of
+20\%. The Turnitin Similarity Overview page is reproduced below.
+
+\begin{center}
+\includegraphics[width=0.92\textwidth]{assets/plagiarism_report_screenshot.png}
+\end{center}
 
 \section*{B. AI Checking Report}
 \phantomsection
 \addcontentsline{toc}{section}{B. AI Checking Report}
 
-% Insert the AI-content-check summary page here. Per the general instructions,
-% AI-generated text is checked; ensure the submitted prose is your own writing.
-\figplaceholder{AI checking report}
+This thesis was additionally checked for AI-generated content using
+Turnitin's AI writing detection tool. The AI Writing Overview did not
+surface a numeric score, since Turnitin does not surface scores below the
+20\% threshold, owing to the elevated false-positive risk at low scores
+indicating that the detected likelihood of AI-generated text in this
+submission falls below that threshold. The Turnitin AI Writing Overview
+page is reproduced below.
 
-\section*{C. Reproducibility --- Where Each Result Comes From}
+\begin{center}
+\includegraphics[width=0.92\textwidth]{assets/ai_checking_report_screenshot.png}
+\end{center}
+
+\section*{C. Reproducibility Map - Where Each Result Comes From}
 \phantomsection
 \addcontentsline{toc}{section}{C. Reproducibility Map}
 
 Table~\ref{tab:repro-map} traces every figure, table, and metric reported in
-Chapter~4 back to its source, distinguishing results reproduced from the
+Ch.~4 back to its source, distinguishing results reproduced from the
 published, peer-reviewed baseline \cite{debnath2025iccit} from the
 preliminary, self-measured results for the VLM extension
-(\S\ref{sec:model2-vlm}), which are real measurements on a small
+(Ch.\ref{sec:model2-vlm}), which are real measurements on a small
 representative test set rather than a validated case-study evaluation. This
 distinction is maintained throughout the thesis text itself; this table
 exists as a single consolidated reference for examiners.
 
-\begin{table}[H]
-  \centering
-  \small
-  \caption{Reproducibility map for Chapter~4 results.}
-  \label{tab:repro-map}
-  \begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{4cm}X@{}}
+\begingroup
+\small
+\begin{xltabular}{\linewidth}{@{}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{2.3cm}>{\raggedright\arraybackslash}X@{}}
+  \caption{Reproducibility map for Ch.~4 results.}
+  \label{tab:repro-map} \\
     \toprule
     \textbf{Item} & \textbf{Where used} & \textbf{Source} \\
     \midrule
+    \endfirsthead
+    \multicolumn{3}{@{}l@{}}{\small\itshape Table~\ref{tab:repro-map} (continued)} \\
+    \toprule
+    \textbf{Item} & \textbf{Where used} & \textbf{Source} \\
+    \midrule
+    \endhead
+    \midrule
+    \multicolumn{3}{@{}r@{}}{\small\itshape continued on next page} \\
+    \endfoot
+    \bottomrule
+    \endlastfoot
     Occupancy map (Fig.~\ref{fig:case-study-map})
       & Ch.~2 case study
-      & Real SLAM map, own data. \\
+      & Real SLAM map, own data. \\[4pt]
     Gazebo simulation views (Fig.~\ref{fig:sim-views})
       & Ch.~3 simulation
-      & Own simulation, reproduces Fig.~2 of \cite{debnath2025iccit}. \\
+      & Own simulation, reproduces Fig.~2 of \cite{debnath2025iccit}. \\[4pt]
     RViz path-planning sequence (Fig.~\ref{fig:path-planning})
-      & Ch.~4 \S\ref{sec:model1-nav}
-      & Own simulation trial, reproduces Fig.~3 of \cite{debnath2025iccit}. \\
+      & Ch.~4 Ch.\ref{sec:model1-nav}
+      & Own simulation trial, reproduces Fig.~3 of \cite{debnath2025iccit}. \\[4pt]
     Velocity profile (Fig.~\ref{fig:velocity-profile})
-      & Ch.~4 \S\ref{sec:model1-nav}
-      & Own logged sensor data, reproduces Fig.~4 of \cite{debnath2025iccit}. \\
+      & Ch.~4 Ch.\ref{sec:model1-nav}
+      & Own logged sensor data, reproduces Fig.~4 of \cite{debnath2025iccit}. \\[4pt]
     Raw IMU plots (Fig.~\ref{fig:imu-raw})
-      & Ch.~4 \S\ref{sec:model1-nav}
+      & Ch.~4 Ch.\ref{sec:model1-nav}
       & Own logged sensor data (accelerometer/angular-velocity logs), not
-        previously published. \\
+        previously published. \\[4pt]
     Hardware prototype photos (Fig.~\ref{fig:hardware-photos})
       & Ch.~3 hardware design
-      & Own prototype, reproduces Fig.~5 of \cite{debnath2025iccit}. \\
+      & Own prototype, reproduces Fig.~5 of \cite{debnath2025iccit}. \\[4pt]
     LLM command-router metrics (Table~\ref{tab:llm-metrics})
-      & Ch.~4 \S\ref{sec:model1-nav}
-      & Published, peer-reviewed result: Table~I of \cite{debnath2025iccit}. \\
+      & Ch.~4 Ch.\ref{sec:model1-nav}
+      & Published, peer-reviewed result: Table~I of \cite{debnath2025iccit}. \\[4pt]
     Command-router measured-accuracy cell (Table~\ref{tab:router-comparison})
-      & Ch.~4 \S\ref{sec:model-performance-comparison}
-      & \textbf{Preliminary  measured}, not placeholder: own evaluation
-        script (\texttt{router\_eval}) querying Qwen2.5-1.5B-Instruct
+      & Ch.~4 Ch.\ref{sec:model-performance-comparison}
+      & \textbf{Preliminary, real measurement} not a placeholder: own
+        evaluation script (\texttt{router\_eval}) querying Qwen2.5-1.5B-Instruct
         through a locally served Ollama instance using schema-constrained
         structured output (a close analog to, but not identical to, the
-        llama.cpp/GBNF path described in Chapter~3), against a 30-item
+        llama.cpp/GBNF path described in Ch.~3), against a 30-item
         curated intent/destination test set; graded automatically by exact
         intent/destination match, with a separate out-of-map safe-dispatch
         check and a separate true-multi-destination degradation bucket.
         Script, test set, and transcript are kept in the
-        \texttt{router\_eval} project folder for reproducibility. \\
+        \texttt{router\_eval} project folder for reproducibility. \\[4pt]
     Equipment cost estimate (Table~\ref{tab:bom})
-      & Ch.~5 \S\ref{sec:equipment-estimation}
+      & Ch.~5 Ch.\ref{sec:equipment-estimation}
       & Itemisation extrapolated from the aggregate cost figure reported in
-        \S V-E of \cite{debnath2025iccit}; not independently itemised in the
-        original publication. \\
+        Ch. V-E of \cite{debnath2025iccit}; not independently itemised in the
+        original publication. \\[4pt]
     VLM scene-understanding metrics (Table~\ref{tab:vlm-metrics})
-      & Ch.~4 \S\ref{sec:model2-vlm}
-      & \textbf{Preliminary  measured}, not placeholder: own evaluation
-        script querying the Moondream model through a locally served Ollama
+      & Ch.~4 Ch.\ref{sec:model2-vlm}
+      & \textbf{Preliminary, real measurement} not a placeholder: own
+        evaluation script querying the Moondream model through a locally served Ollama
         instance, against a 28-item curated VQA set over 7 representative
         (non-case-study) indoor photographs; answer accuracy and
         hallucination rate graded automatically against curated ground
@@ -93,19 +115,19 @@ exists as a single consolidated reference for examiners.
         (GPU-offloaded and CPU-only, Table~\ref{tab:vlm-cpu-gpu}). Script,
         Q\&A set, transcript, and rubric are kept in the \texttt{vlm\_eval}
         project folder for reproducibility. Still pending the full
-        structured, case-study-grounded, multi-user evaluation. \\
+        structured, case-study-grounded, multi-user evaluation. \\[4pt]
     Pi~5 on-device VLM metrics (Table~\ref{tab:vlm-metrics-pi5})
-      & Ch.~4 \S\ref{sec:model-performance-comparison}
-      & \textbf{Preliminary  measured} on the actual Raspberry Pi~5 target
+      & Ch.~4 Ch.\ref{sec:model-performance-comparison}
+      & \textbf{Preliminary, real measurement} on the actual Raspberry Pi~5 target
         hardware (CPU-only): same 28-item VQA set and standalone
         \texttt{pi5\_eval\_moondream.py} script, run directly on-device by
         the author and copied back into \texttt{vlm\_eval/results/}. Same
         representative (non-case-study) images and single-pass caveats as
-        the development-workstation row above. \\
+        the development-workstation row above. \\[4pt]
     Speech I/O metrics (Table~\ref{tab:speech-io-metrics})
-      & Ch.~4 \S\ref{sec:speech-io-metrics}
-      & \textbf{New addition, preliminary  measured}, not a placeholder
-        being filled: own evaluation script (\texttt{speech\_eval}) running
+      & Ch.~4 Ch.\ref{sec:speech-io-metrics}
+      & \textbf{New addition, preliminary but real}, not a placeholder still
+        being filled in: own evaluation script (\texttt{speech\_eval}) running
         Piper TTS and faster-whisper STT locally, synthesising and then
         transcribing back the same 30-item utterance set used in
         Table~\ref{tab:router-comparison}; word error rate is a
@@ -113,12 +135,48 @@ exists as a single consolidated reference for examiners.
         voice recordings were available), not a measurement of STT
         accuracy on real speech. Script, voice model, utterance set,
         synthesized audio, and transcript are kept in the
-        \texttt{speech\_eval} project folder for reproducibility. \\
+        \texttt{speech\_eval} project folder for reproducibility. \\[4pt]
     State-of-the-art comparison (Table~\ref{tab:sota})
-      & Ch.~4 \S\ref{sec:sota-comparison}
+      & Ch.~4 Ch.\ref{sec:sota-comparison}
       & Compiled by the author from the cited related-work publications;
         feature columns (Nav./Conv.\,AI/VLM/Safety-separated/Offline)
-        reflect the author's reading of each cited paper's reported system. \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+        reflect the author's reading of each cited paper's reported system. \\[4pt]
+    End-to-end pipeline metrics (Table~\ref{tab:pipeline-metrics})
+      & Ch.~4 Ch.\ref{sec:pipeline-eval}
+      & \textbf{New addition, preliminary but real}, not a placeholder: own
+        evaluation script (\texttt{pipeline\_eval}) chaining the exact
+        \texttt{call\_router}, \texttt{query\_moondream}, \texttt{synthesize},
+        and \texttt{transcribe} functions used in the per-component
+        evaluations above (Ch.\ref{sec:model1-nav}--Ch.\ref{sec:speech-io-metrics})
+        into a single TTS(fabricated spoken input)$\to$STT$\to$router$\to$VLM$\to$
+        response$\to$TTS round trip, against a 13-item curated set (8
+        \texttt{vlm\_query} / 5 other-intent). Script, test set, raw
+        transcript, response audio, the CLI live-demo script
+        (\texttt{pipeline\_eval/demo.py}), and the browser-based live-demo
+        interface (FastAPI + HTML/JS, \texttt{pipeline\_eval/webapp/},
+        Fig.~\ref{fig:webapp-demo}) are kept in the \texttt{pipeline\_eval}
+        project folder for reproducibility. \\
+\end{xltabular}
+\endgroup
+
+\section*{D. Presentation Slides}
+\phantomsection
+\addcontentsline{toc}{section}{D. Presentation Slides}
+
+The thesis defense presentation slides are added below, two slides
+per page.
+
+\includepdf[pages=-,nup=1x2,pagecommand={}]{presentation_slides.pdf}
+
+\section*{E. Thesis/Project Progression Log Report}
+\phantomsection
+\addcontentsline{toc}{section}{E. Thesis/Project Progression Log Report}
+
+Per Department of Electrical \& Computer Engineering requirements, weekly
+progress on this thesis (Course No.\ ECE 4000, Thesis/Project) was recorded
+in the supervisor's logbook, in which the supervisor noted the week's
+activity, progress, and remarks, and signed off against each entry
+throughout the thesis term. The completed, hand-signed logbook pages are
+appended in print at the end of this volume rather than reproduced
+digitally here, since the log was filled in and signed on paper over the
+course of the project.

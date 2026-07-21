@@ -1,6 +1,6 @@
-PWD C:\Users\OMEN\Desktop\thesis\final_book
+PWD c:\Users\OMEN\Desktop\thesis\final_book
 INPUT C:\Users\OMEN\AppData\Local\MiKTeX\miktex\data\le\pdftex\pdflatex.fmt
-INPUT main.tex
+INPUT c:\Users\OMEN\Desktop\thesis\final_book\main.tex
 OUTPUT main.log
 INPUT C:\Program Files\MiKTeX\tex\latex\base\book.cls
 INPUT C:\Program Files\MiKTeX\tex\latex\base\book.cls
@@ -57,6 +57,12 @@ INPUT C:\Program Files\MiKTeX\tex\latex\tools\tabularx.sty
 INPUT C:\Program Files\MiKTeX\tex\latex\tools\tabularx.sty
 INPUT C:\Program Files\MiKTeX\tex\latex\tools\longtable.sty
 INPUT C:\Program Files\MiKTeX\tex\latex\tools\longtable.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\xltabular\xltabular.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\xltabular\xltabular.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\etoolbox\etoolbox.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\etoolbox\etoolbox.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\ltablex\ltablex.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\ltablex\ltablex.sty
 INPUT C:\Program Files\MiKTeX\tex\latex\amsmath\amsmath.sty
 INPUT C:\Program Files\MiKTeX\tex\latex\amsmath\amsmath.sty
 INPUT C:\Program Files\MiKTeX\tex\latex\amsmath\amsopn.sty
@@ -105,8 +111,6 @@ INPUT C:\Program Files\MiKTeX\tex\generic\gettitlestring\gettitlestring.sty
 INPUT C:\Program Files\MiKTeX\tex\generic\gettitlestring\gettitlestring.sty
 INPUT C:\Program Files\MiKTeX\tex\latex\kvoptions\kvoptions.sty
 INPUT C:\Program Files\MiKTeX\tex\latex\kvoptions\kvoptions.sty
-INPUT C:\Program Files\MiKTeX\tex\latex\etoolbox\etoolbox.sty
-INPUT C:\Program Files\MiKTeX\tex\latex\etoolbox\etoolbox.sty
 INPUT C:\Program Files\MiKTeX\tex\generic\stringenc\stringenc.sty
 INPUT C:\Program Files\MiKTeX\tex\generic\stringenc\stringenc.sty
 INPUT C:\Program Files\MiKTeX\tex\latex\hyperref\pd1enc.def
@@ -251,6 +255,29 @@ INPUT C:\Program Files\MiKTeX\tex\generic\pgf\libraries\pgflibraryplothandlers.c
 INPUT C:\Program Files\MiKTeX\tex\generic\pgf\modules\pgfmodulematrix.code.tex
 INPUT C:\Program Files\MiKTeX\tex\generic\pgf\frontendlayer\tikz\libraries\tikzlibrarytopaths.code.tex
 INPUT C:\Program Files\MiKTeX\tex\generic\pgf\frontendlayer\tikz\libraries\tikzlibrarytopaths.code.tex
+INPUT C:\Program Files\MiKTeX\tex\latex\graphics\rotating.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\graphics\rotating.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\base\ifthen.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\base\ifthen.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\pdfpages\pdfpages.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\pdfpages\pdfpages.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\tools\calc.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\tools\calc.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\eso-pic\eso-pic.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\eso-pic\eso-pic.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\pdfpages\pppdftex.def
+INPUT C:\Program Files\MiKTeX\tex\latex\pdfpages\pppdftex.def
+INPUT C:\Program Files\MiKTeX\tex\latex\pdfpages\pppdftex.def
+INPUT C:\Program Files\MiKTeX\tex\latex\pdflscape\pdflscape.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\pdflscape\pdflscape.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\pdflscape\pdflscape-nometadata.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\pdflscape\pdflscape-nometadata.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\graphics\lscape.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\graphics\lscape.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\makecell\makecell.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\makecell\makecell.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\seqsplit\seqsplit.sty
+INPUT C:\Program Files\MiKTeX\tex\latex\seqsplit\seqsplit.sty
 INPUT C:\Program Files\MiKTeX\tex\generic\pgf\frontendlayer\tikz\libraries\tikzlibraryshapes.geometric.code.tex
 INPUT C:\Program Files\MiKTeX\tex\generic\pgf\frontendlayer\tikz\libraries\tikzlibraryshapes.geometric.code.tex
 INPUT C:\Program Files\MiKTeX\tex\generic\pgf\libraries\shapes\pgflibraryshapes.geometric.code.tex
@@ -398,20 +425,20 @@ INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msam10.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
-OUTPUT main.toc
-INPUT .\main.lof
-INPUT .\main.lof
-INPUT main.lof
-OUTPUT main.lof
-INPUT .\main.lot
-INPUT .\main.lot
-INPUT main.lot
-INPUT C:\Program Files\MiKTeX\fonts\tfm\jknappen\ec\ectt1200.tfm
-OUTPUT main.lot
 INPUT C:\Program Files\MiKTeX\fonts\vf\adobe\times\zptmcm7y.vf
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\cm\cmsy10.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\symbol\psyr.tfm
 INPUT C:\Users\OMEN\AppData\Local\MiKTeX\fonts\tfm\public\rsfs\rsfs10.tfm
+OUTPUT main.toc
+INPUT .\main.lof
+INPUT .\main.lof
+INPUT main.lof
+INPUT C:\Program Files\MiKTeX\fonts\tfm\jknappen\ec\ectt1200.tfm
+OUTPUT main.lof
+INPUT .\main.lot
+INPUT .\main.lot
+INPUT main.lot
+OUTPUT main.lot
 INPUT .\frontmatter\abbreviations.tex
 INPUT .\frontmatter\abbreviations.tex
 INPUT .\frontmatter\abbreviations.tex
@@ -443,6 +470,47 @@ INPUT .\frontmatter\copo_mapping.tex
 INPUT .\frontmatter\copo_mapping.tex
 INPUT .\frontmatter\copo_mapping.tex
 INPUT frontmatter\copo_mapping.tex
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmr8t.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7t.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7t.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7m.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7m.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7y.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7y.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7v.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7v.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmb7t.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmb7t.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmri7t.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmri7t.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msam10.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msam10.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmr8t.tfm
+INPUT C:\Program Files\MiKTeX\fonts\vf\adobe\times\ptmr8t.vf
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmr8r.tfm
+INPUT C:\Program Files\MiKTeX\fonts\vf\adobe\times\ptmr8t.vf
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmr8r.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7t.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7t.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7m.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7m.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7y.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7y.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7v.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7v.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmb7t.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmb7t.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmri7t.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmri7t.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msam10.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msam10.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmb8t.tfm
+INPUT C:\Program Files\MiKTeX\fonts\vf\adobe\times\ptmb8t.vf
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmb8r.tfm
 INPUT .\chapters\ch1_introduction.tex
 INPUT .\chapters\ch1_introduction.tex
 INPUT .\chapters\ch1_introduction.tex
@@ -456,8 +524,10 @@ INPUT .\chapters\ch2_methodology.tex
 INPUT .\chapters\ch2_methodology.tex
 INPUT .\chapters\ch2_methodology.tex
 INPUT chapters\ch2_methodology.tex
+INPUT C:\Program Files\MiKTeX\fonts\tfm\jknappen\ec\ectt1000.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmri8t.tfm
 INPUT C:\Program Files\MiKTeX\fonts\vf\adobe\times\ptmri8t.vf
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmri8r.tfm
 INPUT .\assets\sims\map.png
 INPUT .\assets\sims\map.png
 INPUT .\assets\sims\map.png
@@ -467,27 +537,39 @@ INPUT .\assets\sims\map.png
 INPUT .\assets\sims\map.png
 INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmr8t.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmb8t.tfm
+INPUT .\assets\methodology.png
+INPUT .\assets\methodology.png
+INPUT .\assets\methodology.png
+INPUT .\assets\methodology.png
+INPUT .\assets\methodology.png
+INPUT .\assets\methodology.png
+INPUT .\assets\methodology.png
 INPUT C:\Program Files\MiKTeX\fonts\vf\adobe\times\ptmb8t.vf
 INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmb8r.tfm
 INPUT C:\Program Files\MiKTeX\fonts\vf\adobe\times\ptmr8t.vf
 INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmr8r.tfm
-INPUT .\assets\methodology.png
-INPUT .\assets\methodology.png
-INPUT .\assets\methodology.png
-INPUT .\assets\methodology.png
-INPUT .\assets\methodology.png
-INPUT .\assets\methodology.png
-INPUT .\assets\methodology.png
-INPUT .\chapters\ch3_design_implementation.tex
-INPUT .\chapters\ch3_design_implementation.tex
-INPUT .\chapters\ch3_design_implementation.tex
-INPUT .\chapters\ch3_design_implementation.tex
-INPUT chapters\ch3_design_implementation.tex
+INPUT C:\Program Files\MiKTeX\fonts\vf\adobe\times\zptmcm7t.vf
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\symbol\psyr.tfm
+INPUT C:\Program Files\MiKTeX\fonts\vf\adobe\times\zptmcm7m.vf
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\psyro.tfm
+INPUT .\assets\methodology_new.png
+INPUT .\assets\methodology_new.png
+INPUT .\assets\methodology_new.png
+INPUT .\assets\methodology_new.png
+INPUT .\assets\methodology_new.png
+INPUT .\assets\methodology_new.png
+INPUT .\assets\methodology_new.png
+INPUT C:\Program Files\MiKTeX\fonts\tfm\jknappen\ec\ectt1095.tfm
 INPUT C:\Program Files\MiKTeX\tex\latex\psnfss\ts1ptm.fd
 INPUT C:\Program Files\MiKTeX\tex\latex\psnfss\ts1ptm.fd
 INPUT C:\Program Files\MiKTeX\tex\latex\psnfss\ts1ptm.fd
 INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmr8c.tfm
 INPUT C:\Program Files\MiKTeX\fonts\vf\adobe\times\ptmr8c.vf
+INPUT .\chapters\ch3_design_implementation.tex
+INPUT .\chapters\ch3_design_implementation.tex
+INPUT .\chapters\ch3_design_implementation.tex
+INPUT .\chapters\ch3_design_implementation.tex
+INPUT chapters\ch3_design_implementation.tex
 INPUT .\assets\robot\wheel-chair.png
 INPUT .\assets\robot\wheel-chair.png
 INPUT .\assets\robot\wheel-chair.png
@@ -510,7 +592,6 @@ INPUT .\assets\robot\proto2.png
 INPUT .\assets\robot\proto2.png
 INPUT .\assets\robot\proto2.png
 INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmb8t.tfm
-INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmr8t.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\jknappen\ec\ectt0800.tfm
 INPUT .\assets\sims\sim_angle.png
 INPUT .\assets\sims\sim_angle.png
@@ -535,23 +616,56 @@ INPUT .\assets\sims\sim_closeup.png
 INPUT .\assets\sims\sim_closeup.png
 INPUT C:\Program Files\MiKTeX\fonts\vf\adobe\times\ptmb8t.vf
 INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmb8r.tfm
-INPUT C:\Program Files\MiKTeX\fonts\vf\adobe\times\ptmr8t.vf
+INPUT .\assets\sim_urdf_bot\tf_frames_robot.png
+INPUT .\assets\sim_urdf_bot\tf_frames_robot.png
+INPUT .\assets\sim_urdf_bot\tf_frames_robot.png
+INPUT .\assets\sim_urdf_bot\tf_frames_robot.png
+INPUT .\assets\sim_urdf_bot\tf_frames_robot.png
+INPUT .\assets\sim_urdf_bot\tf_frames_robot.png
+INPUT .\assets\sim_urdf_bot\tf_frames_robot.png
+INPUT .\assets\sim_urdf_bot\view_frames.png
+INPUT .\assets\sim_urdf_bot\view_frames.png
+INPUT .\assets\sim_urdf_bot\view_frames.png
+INPUT .\assets\sim_urdf_bot\view_frames.png
+INPUT .\assets\sim_urdf_bot\view_frames.png
+INPUT .\assets\sim_urdf_bot\view_frames.png
+INPUT .\assets\sim_urdf_bot\view_frames.png
+INPUT .\assets\sim_cam_view\cam_view_kitchen.png
+INPUT .\assets\sim_cam_view\cam_view_kitchen.png
+INPUT .\assets\sim_cam_view\cam_view_kitchen.png
+INPUT .\assets\sim_cam_view\cam_view_kitchen.png
+INPUT .\assets\sim_cam_view\cam_view_kitchen.png
+INPUT .\assets\sim_cam_view\cam_view_kitchen.png
+INPUT .\assets\sim_cam_view\cam_view_kitchen.png
+INPUT .\assets\edge_detection.png
+INPUT .\assets\edge_detection.png
+INPUT .\assets\edge_detection.png
+INPUT .\assets\edge_detection.png
+INPUT .\assets\edge_detection.png
+INPUT .\assets\edge_detection.png
+INPUT .\assets\edge_detection.png
+INPUT C:\Program Files\MiKTeX\fonts\vf\adobe\times\zptmcm7m.vf
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\psyro.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\public\cm\cmmi10.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmri8r.tfm
+INPUT C:\Program Files\MiKTeX\fonts\vf\adobe\times\zptmcm7y.vf
+INPUT C:\Users\OMEN\AppData\Local\MiKTeX\fonts\tfm\public\rsfs\rsfs10.tfm
+INPUT C:\Program Files\MiKTeX\fonts\vf\adobe\times\ptmb7t.vf
+INPUT C:\Program Files\MiKTeX\fonts\vf\adobe\times\zptmcm7y.vf
+INPUT C:\Program Files\MiKTeX\fonts\tfm\public\cm\cmsy10.tfm
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\symbol\psyr.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmr8r.tfm
+INPUT C:\Users\OMEN\AppData\Local\MiKTeX\fonts\tfm\public\rsfs\rsfs10.tfm
 INPUT C:\Program Files\MiKTeX\fonts\vf\adobe\times\zptmcm7t.vf
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\cm\cmr10.tfm
 INPUT C:\Program Files\MiKTeX\fonts\vf\adobe\times\zptmcm7v.vf
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\cm\cmex10.tfm
-INPUT C:\Program Files\MiKTeX\fonts\tfm\public\cm\cmex10.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\symbol\psyr.tfm
-INPUT C:\Program Files\MiKTeX\fonts\tfm\jknappen\ec\ectt1095.tfm
-INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmr8t.tfm
 INPUT .\chapters\ch4_results_discussion.tex
 INPUT .\chapters\ch4_results_discussion.tex
 INPUT .\chapters\ch4_results_discussion.tex
 INPUT .\chapters\ch4_results_discussion.tex
 INPUT chapters\ch4_results_discussion.tex
-INPUT C:\Program Files\MiKTeX\fonts\vf\adobe\times\ptmr8t.vf
-INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmr8r.tfm
 INPUT .\assets\path_plan\path_1ini.png
 INPUT .\assets\path_plan\path_1ini.png
 INPUT .\assets\path_plan\path_1ini.png
@@ -617,32 +731,31 @@ INPUT .\assets\graphs\angular_vel_while_rotating.jpeg
 INPUT .\assets\graphs\angular_vel_while_rotating.jpeg
 INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7t.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7t.tfm
-INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7t.tfm
-INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7m.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7m.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7m.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7y.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7y.tfm
-INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7y.tfm
-INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7v.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7v.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\zptmcm7v.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmb7t.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmb7t.tfm
-INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmb7t.tfm
-INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmri7t.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmri7t.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmri7t.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msam10.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msam10.tfm
-INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msam10.tfm
-INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\amsfonts\symbols\msbm10.tfm
 INPUT C:\Program Files\MiKTeX\fonts\vf\adobe\times\zptmcm7y.vf
 INPUT C:\Program Files\MiKTeX\fonts\tfm\public\cm\cmsy10.tfm
 INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\symbol\psyr.tfm
 INPUT C:\Users\OMEN\AppData\Local\MiKTeX\fonts\tfm\public\rsfs\rsfs10.tfm
+INPUT .\assets\webapp_demo.png
+INPUT .\assets\webapp_demo.png
+INPUT .\assets\webapp_demo.png
+INPUT .\assets\webapp_demo.png
+INPUT .\assets\webapp_demo.png
+INPUT .\assets\webapp_demo.png
+INPUT .\assets\webapp_demo.png
 INPUT .\chapters\ch5_project_management.tex
 INPUT .\chapters\ch5_project_management.tex
 INPUT .\chapters\ch5_project_management.tex
@@ -671,13 +784,158 @@ INPUT .\appendix\appendix.tex
 INPUT .\appendix\appendix.tex
 INPUT .\appendix\appendix.tex
 INPUT appendix\appendix.tex
+INPUT .\assets\plagiarism_report_screenshot.png
+INPUT .\assets\plagiarism_report_screenshot.png
+INPUT .\assets\plagiarism_report_screenshot.png
+INPUT .\assets\plagiarism_report_screenshot.png
+INPUT .\assets\plagiarism_report_screenshot.png
+INPUT .\assets\plagiarism_report_screenshot.png
+INPUT .\assets\plagiarism_report_screenshot.png
+INPUT .\assets\ai_checking_report_screenshot.png
+INPUT .\assets\ai_checking_report_screenshot.png
+INPUT .\assets\ai_checking_report_screenshot.png
+INPUT .\assets\ai_checking_report_screenshot.png
+INPUT .\assets\ai_checking_report_screenshot.png
+INPUT .\assets\ai_checking_report_screenshot.png
+INPUT .\assets\ai_checking_report_screenshot.png
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmri8t.tfm
+INPUT C:\Program Files\MiKTeX\fonts\vf\adobe\times\ptmri8t.vf
+INPUT C:\Program Files\MiKTeX\fonts\tfm\adobe\times\ptmri8r.tfm
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
+INPUT .\presentation_slides.pdf
 INPUT main.aux
 INPUT .\main.out
 INPUT .\main.out
-INPUT C:\Users\OMEN\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt1095.pk
-INPUT C:\Users\OMEN\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt1095.pk
 INPUT C:\Users\OMEN\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt0800.pk
 INPUT C:\Users\OMEN\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt0800.pk
+INPUT C:\Users\OMEN\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt1095.pk
+INPUT C:\Users\OMEN\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt1095.pk
+INPUT C:\Users\OMEN\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt1000.pk
+INPUT C:\Users\OMEN\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt1000.pk
 INPUT C:\Users\OMEN\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt1200.pk
 INPUT C:\Users\OMEN\AppData\Local\MiKTeX\fonts\pk\ljfour\jknappen\ec\dpi600\ectt1200.pk
 INPUT C:\Program Files\MiKTeX\fonts\type1\public\amsfonts\cm\cmex10.pfb

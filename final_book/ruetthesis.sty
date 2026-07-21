@@ -43,6 +43,7 @@
 \RequirePackage{multirow}
 \RequirePackage{tabularx}
 \RequirePackage{longtable}
+\RequirePackage{xltabular}
 \RequirePackage{amsmath,amssymb}
 \RequirePackage{xcolor}
 \RequirePackage{enumitem}
@@ -54,6 +55,12 @@
 \RequirePackage{subcaption}
 \RequirePackage{listings}
 \RequirePackage{tikz}
+\RequirePackage{rotating}  % sidewaysfigure: rotate wide diagrams to fill a full page
+\RequirePackage{pdfpages}  % \includepdf: embed external report pages (e.g. Turnitin) as-is
+\RequirePackage{pdflscape} % \begin{landscape}: rotate wide tables (e.g. CO-PO matrix) as their own PDF page
+\RequirePackage{makecell}  % \makecell: stacked/multi-line table cell content (e.g. "K\\1")
+\RequirePackage{seqsplit}  % \seqsplit: allow line-breaks inside long unbreakable \texttt
+                           % identifiers (filenames, paths) to prevent margin overflow
 
 % ---- Algorithm listings (via listings; no external algorithm package needed) -
 % Presented as captioned, boxed pseudocode floats labelled "Algorithm N".
@@ -109,6 +116,13 @@
 \clubpenalty=10000
 \widowpenalty=10000
 
+% ---- Rotated table-header labels (e.g. CO--PO attainment matrix) -----------
+% \rot: 90-degree rotated column header, single line (no wrapping), for longer
+%   labels (e.g. PO/CEP names).
+% \rotS: same, but a smaller font, for shorter labels (e.g. K names).
+\newcommand{\rot}[1]{\rotatebox{90}{\footnotesize #1}}
+\newcommand{\rotS}[1]{\rotatebox{90}{\scriptsize #1}}
+
 % ---- Convenience macros ----------------------------------------------------
 % Thesis metadata --- EDIT THESE (or in main.tex) ---
 \newcommand{\thesistitle}{An AI-Enhanced Autonomous Wheelchair with Vision Language Based Scene Understanding and Semantic Indoor Navigation Using ROS2}
@@ -117,8 +131,8 @@
 \newcommand{\authorroll}{2010001}
 \newcommand{\supervisorname}{Fariya Tabassum}
 \newcommand{\supervisordesig}{Assistant Professor}
-\newcommand{\externalname}{[EXTERNAL MEMBER NAME]}
-\newcommand{\externaldesig}{[Designation]}
+\newcommand{\externalname}{Hafsa Binte Kibria}
+\newcommand{\externaldesig}{Assistant Professor}
 \newcommand{\submissionmonth}{July, 2026}
 
 % A boxed placeholder note for figures the student must insert / produce.

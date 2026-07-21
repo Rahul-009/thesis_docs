@@ -1,4 +1,35 @@
-venv
+# Python virtual environments
+venv/
+.venv/
+
+# Python bytecode cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Model weights (large binaries, fetch/download separately)
 models/*
+**/models/*
+*.onnx
+
+# Eval outputs that are large/regenerable
 speech_eval/results/audio
-speech_eval/__pycache__
+pipeline_eval/results/audio
+pipeline_eval/results/demo
+pipeline_eval/results/webapp
+
+# LaTeX build artifacts
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.blg
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+presentation/_eq_build/
+
+# Large files not meant for version control
+thesis_ws.zip

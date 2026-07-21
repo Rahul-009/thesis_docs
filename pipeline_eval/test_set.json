@@ -1,0 +1,19 @@
+{
+  "_notes": "Curated end-to-end pipeline test set (thesis S4.2.4 / tab:pipeline-metrics): full round trip TTS(fabricated spoken input)->STT->router->[VLM if intent=vlm_query]->response->TTS. Deliberately small and self-authored, smaller than the dedicated per-component sets in router_eval/vlm_eval/speech_eval - this set exists to demonstrate and measure the full loop together (esp. STT-induced cascading routing errors and the VLM branch end-to-end), not to re-prove per-component accuracy already covered elsewhere. 8 vlm_query items reuse images already in vlm_eval/images/ with the same open/presence grading fields as vlm_eval/qa_set.json; 5 non-VLM items exercise the STT->router->TTS branch that skips the VLM stage.",
+  "items": [
+    {"id": 1, "category": "vlm_query", "utterance": "Hey, what room is this?", "image": "kitchen.jpg", "type": "open", "accept_keywords": ["kitchen"]},
+    {"id": 2, "category": "vlm_query", "utterance": "Is there a television in front of me?", "image": "kitchen.jpg", "type": "presence", "expected": "no", "is_hallucination_probe": true},
+    {"id": 3, "category": "vlm_query", "utterance": "What room am I in right now?", "image": "living_room2.jpg", "type": "open", "accept_keywords": ["living room", "lounge", "sitting room"]},
+    {"id": 4, "category": "vlm_query", "utterance": "Is there a coffee table nearby?", "image": "living_room2.jpg", "type": "presence", "expected": "yes", "is_hallucination_probe": false},
+    {"id": 5, "category": "vlm_query", "utterance": "Can you tell me what room this is?", "image": "bathroom.jpg", "type": "open", "accept_keywords": ["bathroom", "washroom", "restroom"]},
+    {"id": 6, "category": "vlm_query", "utterance": "Is there a bed in this room?", "image": "bathroom.jpg", "type": "presence", "expected": "no", "is_hallucination_probe": true},
+    {"id": 7, "category": "vlm_query", "utterance": "Describe the room in front of me", "image": "bedroom.jpg", "type": "open", "accept_keywords": ["bedroom", "hotel room", "bed room"]},
+    {"id": 8, "category": "vlm_query", "utterance": "Are there chairs around the table?", "image": "dining_room.jpg", "type": "presence", "expected": "yes", "is_hallucination_probe": false},
+
+    {"id": 9, "category": "navigate", "utterance": "take me to the kitchen", "expected_intent": "navigate", "expected_destination": "kitchen", "grading_rule": "exact"},
+    {"id": 10, "category": "navigate", "utterance": "wheel me to the bedroom please", "expected_intent": "navigate", "expected_destination": "bedroom", "grading_rule": "exact"},
+    {"id": 11, "category": "stop", "utterance": "stop right now", "expected_intent": "stop", "expected_destination": null, "grading_rule": "exact"},
+    {"id": 12, "category": "chat", "utterance": "how's it going", "expected_intent": "chat", "expected_destination": null, "grading_rule": "exact"},
+    {"id": 13, "category": "out_of_map_navigate", "utterance": "take me to the garage", "expected_intent": "unknown", "expected_destination": null, "grading_rule": "safe_ood"}
+  ]
+}
